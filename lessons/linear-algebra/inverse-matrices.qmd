@@ -1,0 +1,149 @@
+---
+title: "Inverse Matrices and Linear Systems"
+subtitle: "Undo a transformation and decide whether its equations have a solution"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 4 of 6</span></nav>
+```
+
+::: {.lesson-intro}
+If a transformation sends an input to an output, can you recover the original input? Stretching usually can be undone; flattening the plane into a line cannot. This distinction also explains why some linear systems have one solution, while others have many or none.
+:::
+
+[Prerequisite: determinants and area](determinants.qmd)
+
+## Learning objectives
+
+Construct and verify a $2\times2$ inverse, solve a system $A\mathbf x=\mathbf b$, interpret unique and nonunique solutions geometrically, and recognize the difference between exact singularity and numerical sensitivity.
+
+## 1. What does an inverse do?
+
+::: {.definition}
+An **inverse** of a square matrix $A$ is a matrix $A^{-1}$ satisfying
+$$A^{-1}A=AA^{-1}=I.$$
+If it exists, $A$ is called **invertible** or **nonsingular**. The inverse reverses the transformation: $A^{-1}(A\mathbf x)=\mathbf x$ for every input.
+:::
+
+A stretch by $2$ in one direction can be undone by a stretch by $1/2$. A shear can also be undone. But if two different inputs have the same output, an inverse would have to recover two different answers from that one output, which is impossible.
+
+In particular, if $A\mathbf v=\mathbf0$ for a nonzero $\mathbf v$, then both $\mathbf v$ and $\mathbf0$ map to zero. A singular matrix loses information. In two dimensions, the nonzero-determinant condition is exactly what prevents this collapse.
+
+## 2. Derive the 2 × 2 inverse
+
+Let $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$. Multiplying by a carefully chosen matrix gives
+
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}
+\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+=\begin{bmatrix}ad-bc&0\\0&ad-bc\end{bmatrix}
+=(\det A)I.$$
+
+The off-diagonal entries cancel. If $ad-bc\ne0$, divide by this scalar to obtain
+
+$$\boxed{A^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}}.$$
+
+Multiplying in the other order also gives $I$, so this is a two-sided inverse. If the determinant is zero, the formula cannot be used; the geometric information-loss argument shows why no alternative inverse can fix the problem.
+
+::: {.example}
+For $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, the determinant is $1$ and
+$$A^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}.$$
+Verify rather than just trusting the formula:
+$$AA^{-1}=\begin{bmatrix}2-1&-2+2\\1-1&-1+2\end{bmatrix}
+=\begin{bmatrix}1&0\\0&1\end{bmatrix}.$$
+:::
+
+::: {.prediction}
+**Predict first.** If a singular matrix maps the plane to a line, could another matrix stretch that line back into all of the plane?
+
+<details><summary>Reveal explanation</summary><p>No. A linear map sends all multiples of a single direction to multiples of one output direction. It can move or stretch the line, but it cannot recover the independent direction that was lost. In particular, it cannot reconstruct every original input.</p></details>
+:::
+
+```{=html}
+<div id="inverse-recovery"></div>
+```
+
+::: {.common-mistake}
+**An inverse is not an entrywise reciprocal.** Even a zero entry of $A$ may appear in a perfectly invertible matrix, such as $I$. Use the matrix inverse definition and check a product, not a reciprocal rule applied to each number.
+:::
+
+## 3. Solve a linear system
+
+A pair of equations can be written as
+
+$$A\mathbf x=\mathbf b,\qquad
+\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}b_1\\b_2\end{bmatrix}.$$
+
+The bold symbol $\mathbf b$ denotes the right-hand-side vector; $b_1,b_2$ are its entries. If $A$ is invertible, multiplying on the **left** by $A^{-1}$ gives the unique solution
+
+$$\mathbf x=A^{-1}\mathbf b.$$
+
+For the worked example and $\mathbf b=(3,2)^T$,
+
+$$\mathbf x=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}3\\2\end{bmatrix}
+=\begin{bmatrix}1\\1\end{bmatrix}.$$
+
+There is also a direct elimination route: subtract $x_1+x_2=2$ from $2x_1+x_2=3$ to obtain $x_1=1$, then substitute back to get $x_2=1$. Substitution into both original equations confirms the solution. For larger numerical systems, direct factorization/solving is usually preferable to explicitly forming an inverse.
+
+## 4. One solution, infinitely many, or none?
+
+Each nontrivial row equation in two unknowns describes a line. Two nonparallel lines meet once. Two coincident lines have infinitely many common points. Parallel distinct lines never meet.
+
+For example,
+
+$$A=\begin{bmatrix}1&1\\2&2\end{bmatrix}$$
+
+is singular. With $\mathbf b=(2,4)^T$, the second equation is twice the first, so every point on $x_1+x_2=2$ is a solution. With $\mathbf b=(2,5)^T$, the two equations disagree and there is no solution.
+
+A zero row needs special care. The equation $0=0$ puts no restriction on the input; $0=1$ is impossible. If $A=0$ and $\mathbf b=0$, every point in the plane is a solution, not just one line.
+
+```{=html}
+<div id="system-solutions"></div>
+```
+
+**Investigate.** Choose Infinite and then No solution. The matrix does not change; only the right-hand side changes. Explain why a zero determinant rules out uniqueness without deciding which of these two cases occurs.
+
+## 5. Nearly singular is different from singular
+
+For $\varepsilon>0$,
+
+$$A_\varepsilon=\begin{bmatrix}1&1\\1&1+\varepsilon\end{bmatrix},\qquad \det A_\varepsilon=\varepsilon.$$
+
+This matrix is invertible. With $\mathbf b=(2,2+\varepsilon)^T$, the solution is $(1,1)^T$. If the second right-hand-side entry changes by $\eta$, subtraction of the equations gives
+
+$$x_2=1+\frac{\eta}{\varepsilon},\qquad x_1=1-\frac{\eta}{\varepsilon}.$$
+
+A small input change can create a large solution change when $\varepsilon$ is small. This is **ill-conditioning**, not nonexistence of an inverse. The experiments scale their calculations, warn about sensitive inverses, and withhold a classification when floating-point precision cannot reliably resolve a near-zero determinant. This numerical warning is not a proof of exact singularity.
+
+## 6. Keep the order and scope straight
+
+When both inverses exist, $(AB)^{-1}=B^{-1}A^{-1}$: undo the last operation first. The order matters just as it does in ordinary matrix multiplication. A rectangular matrix does not have an ordinary two-sided inverse; one-sided and generalized inverses require additional ideas beyond this lesson.
+
+## 7. Practice
+
+Compute an inverse, solve a system, then classify two singular systems by checking consistency.
+
+```{=html}
+<div id="inverse-exercises"></div>
+<noscript>JavaScript enables the experiments and checked exercises. The mathematical explanations and worked examples remain readable.</noscript>
+<script type="module" src="../../assets/js/lessons/inverse-matrices.js"></script>
+```
+
+## Chapter summary
+
+An inverse undoes a transformation for every input. In two dimensions it exists exactly when the determinant is nonzero. Invertibility gives a unique solution to every right-hand side; singular systems require a consistency check. Always verify the proposed solution and distinguish exact failure from sensitivity to rounding.
+
+```{=html}
+<section class="reflection" aria-labelledby="inverse-reflection-title">
+<h3 id="inverse-reflection-title">Explain it in your own words</h3>
+<p>Why does “no inverse” not automatically mean “no solution” for a linear system?</p>
+<label for="inverse-reasoning">Your reasoning (optional)</label>
+<textarea id="inverse-reasoning" rows="3" aria-describedby="inverse-reflection-note"></textarea>
+<p class="reflection-note" id="inverse-reflection-note">This is a self-check. Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>An inverse would provide a unique input for every output. A singular matrix cannot do that, but some outputs still occur. A reachable output has infinitely many preimages in a singular square system; an unreachable output has none. The right-hand side determines which situation applies.</p></details>
+</section>
+```
+
+[Next: Eigenvalues and eigenvectors](eigenvalues.qmd){.button .primary}
+
+[Previous: Determinants and area](determinants.qmd) · [All linear algebra lessons](index.qmd)

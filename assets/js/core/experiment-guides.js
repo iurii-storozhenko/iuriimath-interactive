@@ -1,4 +1,8 @@
 const guides = {
+  "determinant-area": ["Compare Identity, Reflection, and Singular.", "Area can stay unchanged while orientation reverses, or collapse to zero.", "The determinant is a signed area factor; its absolute value is the ordinary area factor."],
+  "determinant-product": ["Choose Reflection for both A and B, then make one factor Singular.", "Two orientation reversals cancel; a collapsed area stays collapsed.", "The signed area factors multiply: det(AB) = det(A)det(B)."],
+  "inverse-recovery": ["Compare Shear with Singular.", "An invertible map recovers the original vector; a singular map has no recovery formula.", "An inverse can undo a transformation only when no information has been lost."],
+  "system-solutions": ["Switch between Unique, Infinite, and No solution.", "Equation lines can intersect once, coincide, or be incompatible.", "Invertibility decides uniqueness, while a singular system also depends on its right-hand side."],
   transform: [
     "Choose Identity, then Shear.",
     "The square changes shape even though both determinants equal 1.",

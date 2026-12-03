@@ -416,3 +416,6 @@
     padding: var(--panel-padding);
   }
 }
+
+.system-line-a { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
+.system-line-b { fill: none; stroke: var(--accent-secondary); stroke-width: 2; stroke-dasharray: 7 4; }

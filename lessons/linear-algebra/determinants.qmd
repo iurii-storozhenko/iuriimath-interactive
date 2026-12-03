@@ -1,0 +1,128 @@
+---
+title: "Determinants and Area"
+subtitle: "Measure how a matrix changes size, orientation, and dimension"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 3 of 6</span></nav>
+```
+
+::: {.lesson-intro}
+A shear changes the shape of a square without changing its area. A reflection keeps its area but reverses its orientation. Can one number distinguish these effects from a transformation that flattens the square entirely?
+:::
+
+[Prerequisite: matrix operations](matrix-operations.qmd)
+
+## Learning objectives
+
+Calculate a $2\times2$ determinant, interpret its sign and magnitude, identify area collapse, explain the effect of scaling rows or an entire matrix, and use the determinant rule for composed transformations.
+
+## 1. Follow the columns
+
+For a real matrix $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, the columns
+
+$$\mathbf u=A\mathbf e_1=\begin{bmatrix}a\\c\end{bmatrix},\qquad
+\mathbf v=A\mathbf e_2=\begin{bmatrix}b\\d\end{bmatrix}$$
+
+are the transformed edges of the unit square. Its image is the parallelogram with vertices $\mathbf0$, $\mathbf u$, $\mathbf u+\mathbf v$, and $\mathbf v$. We want an area factor, but also a way to remember whether the ordered pair of edges has reversed orientation.
+
+::: {.definition}
+The **determinant** of a $2\times2$ matrix is
+$$\boxed{\det A=ad-bc}.$$
+It is the signed area of the parallelogram spanned by the two columns. Ordinary areas scale by $|\det A|$. A positive determinant preserves orientation, a negative determinant reverses it, and a zero determinant means area collapses.
+:::
+
+Orientation describes the order of two spanning directions, not simply whether an individual vector points left or right. For example, $A=-I$ reverses every vector but has determinant $1$: in the plane it is a half-turn, not an orientation-reversing reflection.
+
+## 2. Why subtract the other diagonal product?
+
+Signed area is linear in either edge when the other is fixed. It assigns area $1$ to the ordered pair $(\mathbf e_1,\mathbf e_2)$, area $-1$ when the order is reversed, and area $0$ to parallel edges. Expand the two column vectors using these properties:
+
+$$\begin{aligned}
+\operatorname{Area}_{\mathrm{signed}}(a\mathbf e_1+c\mathbf e_2,\,b\mathbf e_1+d\mathbf e_2)
+&=ad\operatorname{Area}_{\mathrm{signed}}(\mathbf e_1,\mathbf e_2)
++cb\operatorname{Area}_{\mathrm{signed}}(\mathbf e_2,\mathbf e_1)\\
+&=ad-bc.
+\end{aligned}$$
+
+The terms involving two copies of the same basis direction vanish because their parallelograms are flat. The minus sign records the reversal of edge order.
+
+::: {.example}
+**Calculate and interpret.** For
+$$A=\begin{bmatrix}2&1\\1&3\end{bmatrix},\qquad \det A=2\cdot3-1\cdot1=5.$$
+The transformed square has vertices $(0,0)$, $(2,1)$, $(3,4)$, and $(1,3)$. Its area is $5$, and the edge order retains positive orientation. Compare this with $\begin{bmatrix}0&1\\1&0\end{bmatrix}$, whose determinant is $-1$: the coordinates swap, reversing orientation but preserving ordinary area.
+:::
+
+::: {.prediction}
+**Predict first.** Will a shear with determinant $1$ leave the square unchanged?
+
+<details><summary>Reveal explanation</summary><p>No. The area stays 1, but the square becomes a slanted parallelogram. A determinant summarizes signed area scaling; it does not specify the entire transformation.</p></details>
+:::
+
+```{=html}
+<div id="determinant-area"></div>
+```
+
+## 3. When the area vanishes
+
+For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, the second column is twice the first. Every output is a multiple of $(1,2)^T$, so the entire plane maps into a line. The determinant is $1\cdot4-2\cdot2=0$.
+
+The zero matrix maps the plane to a point. Both cases have zero determinant, but they lose different amounts of information. A determinant alone does not give the exact dimension of the image.
+
+For a real $2\times2$ matrix, these statements are equivalent: the determinant is nonzero, the columns are independent, the image fills the plane, and the matrix has an inverse. We will construct that inverse in the next lesson.
+
+## 4. Scale and compose
+
+For a $2\times2$ matrix, the following rules can be checked directly from $ad-bc$:
+
+| Change | Effect on the determinant |
+|---|---|
+| Swap the two rows, or the two columns | Changes its sign |
+| Multiply one row, or one column, by $k$ | Multiplies it by $k$ |
+| Add a multiple of one row to the other | Leaves it unchanged |
+| Multiply the entire matrix by $k$ | Multiplies it by $k^2$ |
+
+::: {.common-mistake}
+**Doubling a matrix doubles both edges.** Thus $\det(2A)=4\det A$, not $2\det A$, in two dimensions. In dimension $n$, scaling the entire matrix gives $\det(kA)=k^n\det A$.
+:::
+
+Now apply $B$ and then $A$. Areas first scale by $|\det B|$ and then by $|\det A|$; orientation signs multiply too. Consequently,
+
+$$\boxed{\det(AB)=\det(A)\det(B)}.$$
+
+For example, two reflections each have determinant $-1$, so their composition has determinant $1$. If either factor collapses all two-dimensional area, the composition cannot restore that area.
+
+```{=html}
+<div id="determinant-product"></div>
+```
+
+**Check the scope.** The $ad-bc$ formula applies specifically to $2\times2$ matrices. Higher-dimensional determinants measure signed volume and need a different calculation. Also, determinant multiplication does not mean $AB=BA$; area factors can agree even when the transformations differ.
+
+## 5. Practice
+
+Start by calculating, then explain a geometric consequence, and finally apply a scaling rule.
+
+```{=html}
+<div id="determinant-exercises"></div>
+<noscript>JavaScript enables the experiments and checked exercises. The mathematical explanations and worked examples remain readable.</noscript>
+<script type="module" src="../../assets/js/lessons/determinants.js"></script>
+```
+
+## Chapter summary
+
+The determinant is a signed area factor: magnitude measures ordinary area scaling, sign records orientation, and zero signals collapse. Shape changes are not determined by area alone. Scaling both columns multiplies area twice, and composing transformations multiplies their determinant factors.
+
+```{=html}
+<section class="reflection" aria-labelledby="determinant-reflection-title">
+<h3 id="determinant-reflection-title">Explain it in your own words</h3>
+<p>Can two matrices have the same determinant but produce different images of the unit square? Give an example and explain what information the determinant omits.</p>
+<label for="determinant-reasoning">Your reasoning (optional)</label>
+<textarea id="determinant-reasoning" rows="3" aria-describedby="determinant-reflection-note"></textarea>
+<p class="reflection-note" id="determinant-reflection-note">This is a self-check. Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>The identity and a shear both have determinant 1. The identity preserves the square, while the shear slants it into a parallelogram. Signed area agrees, but lengths, angles, and individual vector images need not.</p></details>
+</section>
+```
+
+[Next: Inverse matrices and linear systems](inverse-matrices.qmd){.button .primary}
+
+[Previous: Matrix operations](matrix-operations.qmd) · [All linear algebra lessons](index.qmd)
