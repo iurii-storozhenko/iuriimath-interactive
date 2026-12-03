@@ -1,0 +1,9 @@
+_site/
+.quarto/
+node_modules/
+.DS_Store
+*.pdf
+
+/.quarto/
+**/*.quarto_ipynb
+!assets/notes/*.pdf

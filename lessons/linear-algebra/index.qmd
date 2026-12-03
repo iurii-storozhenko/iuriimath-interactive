@@ -1,0 +1,73 @@
+---
+title: Linear algebra
+subtitle: "From matrix entries to the geometry of transformations."
+toc: false
+---
+
+Follow the lessons in order, or choose a topic to revisit. Each combines theory, interactive experiments, and checked exercises.
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Start here
+:::
+
+## Matrices and their dimensions
+
+Read matrix sizes, locate entries by row and column, and explore how transposition exchanges the dimensions.
+
+::: {.feature-meta}
+[2 experiments]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](matrices.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Build your skills
+:::
+
+## Matrix operations
+
+Add, subtract, and scale matrices. Discover the row–column rule for products and check which shapes are compatible.
+
+::: {.feature-meta}
+[2 experiments]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](matrix-operations.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Explore transformations
+:::
+
+## Eigenvalues and eigenvectors
+
+Explore linear transformations, invariant directions, complex roots, and continuous-time stability.
+
+::: {.feature-meta}
+[4 experiments]{.status} [5 exercises]{.status}
+:::
+
+[Explore the lesson](eigenvalues.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Connect the ideas
+:::
+
+## Matrix diagonalization
+
+Change to an eigenvector basis, discover when diagonalization is possible, and use it to compute matrix powers.
+
+::: {.feature-meta}
+[2 experiments]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](diagonalization.qmd){.button .primary}
+:::
+
+[Browse all lessons](../index.qmd)

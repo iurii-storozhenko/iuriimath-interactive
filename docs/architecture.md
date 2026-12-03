@@ -1,0 +1,37 @@
+# Architecture
+
+Quarto owns navigation, mathematical prose, MathJax, theme selection, and static generation. `.qmd` is the source of truth for lesson content. `_site/` is disposable build output.
+
+`assets/js/core/math-utils.js` contains pure, DOM-free 2×2 linear algebra. The eigenvalue solver scales coefficients before calculating the discriminant, uses a cancellation-resistant quadratic root formula, and chooses a nonzero row of the eigenvector equations. Exact scalar matrices have a two-dimensional eigenspace; defective matrices have one direction. A relative floating-point tolerance handles discriminant cancellation. Inputs must be finite; intermediates beyond floating-point range are outside the supported numerical domain.
+
+The phase portrait evaluates the closed-form matrix exponential using the trace and traceless parts. Small arguments use series terms to avoid division by nearly zero. It draws bounded forward trajectories, stopping outside the graph window. This avoids a time-step-dependent stability classification.
+
+`sliders.js`, `plot-utils.js`, `equations.js`, and `exercises.js` are reusable interface components. SVG graphs provide axes, a grid, multiple series, labels, and responsive viewboxes. Arrowheads convey vector direction. Tooltips are omitted because all task-critical numerical values are shown as text. Dynamic equations rerender only their own MathJax container after slider input settles.
+
+`assets/js/lessons/eigenvalues.js` connects the four independent matrix editors to shared components. Independent matrices let a reader preserve one experiment while exploring another. Each editor supports presets and a full reset. No student answers leave the browser or persist after reload.
+
+CSS variables and Quarto's theme classes control both interface and SVG colors. Semantic labels, native range keys, focus outlines, live result regions, and text descriptions accompany the visual experiments. Controls stack at narrow widths.
+
+The printable notes are a separate static `.qmd` document sharing the mathematical subject but excluding JavaScript controls. Future lessons should follow this separation rather than adding unrelated logic to the eigenvalues module.
+
+The diagonalization lesson reuses the shared sliders, SVG graphs, and exercise component. `diagonalization-math.js` provides matrix products, real eigenbasis factorization with a conditioning guard, and integer power evaluation. `diagonalization.js` owns only lesson state, controls, rendering, and exercise wiring. Its second experiment constructs symmetric matrices from an orthonormal rotated eigenbasis and distinguishes discrete iteration from continuous-time dynamics.
+
+The introductory lessons use `matrices.js` for validated rectangular arrays, arithmetic, transposition, and row–column multiplication. This nested-row representation is intentionally separate from the flat 2×2 representation used by the eigenvalue solver. `matrix-ui.js` shares accessible labeled matrix editors, selectable entry tables, experiment shells, and dimension-preserving resizing. Lesson controllers handle invalid/blank inputs and incompatible dimensions without displaying a misleading result.
+
+## Navigation and interaction quality
+
+Quarto emits a shallow Bootstrap Lessons dropdown from `_quarto.yml`. `site.js` augments current-page and switch semantics, supports Space activation and mobile Escape cleanup, and wraps reference tables for local scrolling; it does not implement a competing dropdown engine. Its listeners and observer have a cleanup function and are initialized once per document. `_includes/` holds the global script and skip-link fragments, separate from public assets.
+
+`experiment-guides.js` supplies the learning prompts shared by the three existing experiment shells. Matrix editors expose highlighting for row–column inspection and preserve focus when a selected result cell is rebuilt. Shared exercise feedback validates finite inputs, clears obsolete results on edits, and exposes hint state. Reflection textareas stay in memory on the current page and are not sent or stored.
+
+MathJax requests queue by container using a WeakMap; later changes supersede pending work without reprocessing the whole page. SVG shapes use a per-plot clipping boundary, while axis labels remain outside that clipped layer. Phase portraits still use the exact matrix exponential.
+
+The test suite now includes development-only LinkeDOM checks and palette contrast checks. `scripts/check-site.mjs` audits the generated site after build. CI installs the locked development dependencies and runs these checks before any authorized publication.
+
+Shared spacing variables in `main.css` define the page rhythm, panel padding, control heights, and mobile scale. Exercise containers use a single gap-based layout instead of accumulating margins from headings, fields, and feedback. Field labels use a flexible caption row above a fixed-height control row so LaTeX matrices can keep their intrinsic height without misaligning neighboring fields.
+
+`sharing.js` adds a bottom-of-lesson icon toolbar only to lesson pages. It uses a configured canonical URL when available, otherwise the current origin and path, without queries or fragments. Native Web Share and clipboard APIs are feature-detected; blocked clipboard access exposes a selectable URL instead of claiming success. Email links open a draft in the reader's chosen mail application. No third-party scripts or tracking are loaded.
+
+Social sharing uses direct Facebook, LinkedIn, WhatsApp, and X intent URLs with encoded lesson links and, where supported, lesson titles. These are ordinary new-tab anchors with `noopener noreferrer`; the site does not embed social SDKs or widgets. The reader completes sharing on the selected service.
+
+Sharing glyphs use Quarto’s bundled Bootstrap Icons, including the Facebook, LinkedIn, WhatsApp, and X brand marks. The circular controls retain accessible names, hover titles, keyboard focus states, and the existing sharing/copy fallbacks. No additional icon service is loaded.

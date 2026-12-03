@@ -1,0 +1,71 @@
+const guides = {
+  transform: [
+    "Choose Identity, then Shear.",
+    "The square changes shape even though both determinants equal 1.",
+    "The determinant measures signed area scaling, not the full shape change.",
+  ],
+  directions: [
+    "Choose Stretch and rotate the input vector toward a coordinate axis.",
+    "The blue image lines up with the cyan vector only along special directions.",
+    "An eigenvector stays on its line; the eigenvalue supplies the signed scale factor.",
+  ],
+  spectrum: [
+    "Choose Rotation, then vary the diagonal entries.",
+    "The two roots can leave the real axis as a complex-conjugate pair.",
+    "The discriminant determines whether roots are real, repeated, or complex.",
+  ],
+  stability: [
+    "Start with the stable spiral, then choose Rotation.",
+    "Spiraling decay becomes closed orbits with no decay.",
+    "Real parts govern exponential growth or decay; purely imaginary roots give a center here.",
+  ],
+  diagonalize: [
+    "Compare Symmetric, Repeated scalar, and Defective shear.",
+    "A repeated root can have either two independent eigenvectors or just one.",
+    "Diagonalization needs a full eigenvector basis, not just solutions of the characteristic equation.",
+  ],
+  "matrix-powers": [
+    "Choose Sign reversal, then compare odd and even values of n.",
+    "One eigenbasis coordinate alternates sign while the other decays.",
+    "In discrete time, powers of each eigenvalue control its component independently.",
+  ],
+  "matrix-size": [
+    "Build a 2 × 4 matrix, then a 4 × 2 matrix.",
+    "Both have eight entries, but different valid row and column indices.",
+    "Size records rows first, then columns; entry count alone cannot identify the shape.",
+  ],
+  "matrix-transpose": [
+    "Edit row 2, column 3 of A, then select its image in Aᵀ.",
+    "That number moves to row 3, column 2.",
+    "Transposition exchanges the two indices without changing any entry values.",
+  ],
+  "entry-operations": [
+    "Edit one entry of A, then compare A + B with kA.",
+    "Addition combines matching entries; scalar multiplication rescales all entries of A.",
+    "These operations preserve shape, and B is irrelevant when computing kA.",
+  ],
+  "matrix-multiplication": [
+    "Select a result cell, then make the inner dimensions unequal.",
+    "The selected row and column explain its sum; incompatible shapes have no product.",
+    "Each output entry pairs one full row of A with one full column of B.",
+  ],
+};
+// Guides live beside the experiment so future lesson controllers can reuse the shell.
+export function experimentGuide(root, id) {
+  const steps = guides[id];
+  if (!steps) return;
+  const header = root.querySelector(".experiment-header");
+  header.querySelector("p:last-child")?.remove();
+  const list = document.createElement("dl");
+  list.className = "experiment-guide";
+  ["Try this", "Observe", "Understand"].forEach((label, i) => {
+    const line = document.createElement("div"),
+      dt = document.createElement("dt"),
+      dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = steps[i];
+    line.append(dt, dd);
+    list.append(line);
+  });
+  header.append(list);
+}

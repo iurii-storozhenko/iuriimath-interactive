@@ -1,0 +1,210 @@
+---
+title: "Eigenvalues and Eigenvectors"
+subtitle: "Discovering the Geometry of Linear Transformations"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 3 of 4</span></nav>
+```
+
+
+::: {.lesson-intro}
+Which directions survive a transformation? Explore a geometric question that connects matrix algebra to the long-term behavior of differential equations.
+:::
+
+[Prerequisite: matrix operations](matrix-operations.qmd)
+
+Imagine stretching a sheet of graph paper horizontally. A horizontal arrow gets longer but stays on its line; a diagonal arrow usually changes direction. Can we find all the directions that stay on their lines for an arbitrary linear transformation? Those directions let us separate complicated motion into simpler components.
+
+## Learning objectives
+
+By the end, you should be able to define eigenvalues and eigenvectors, calculate the eigenvalues of a $2\times2$ matrix, interpret their signs and magnitudes, explain complex roots, and relate eigenvalues to continuous-time stability.
+
+You will need matrix multiplication, determinants, and the quadratic formula. Work through the experiments in order: predict, change a parameter, then explain the result.
+
+## 1. Linear transformations
+
+A matrix acts on a vector by taking linear combinations of its coordinates:
+
+$$\mathbf y=A\mathbf x,\qquad A=\begin{bmatrix}a&b\\c&d\end{bmatrix},\quad \mathbf x=\begin{bmatrix}x\\y\end{bmatrix},\qquad A\mathbf x=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}.$$
+
+The columns of $A$ are the images of the basis vectors $\mathbf e_1=(1,0)^T$ and $\mathbf e_2=(0,1)^T$. Once we know these two images, we know the entire linear transformation.
+
+A diagonal matrix scales coordinate directions; a rotation turns the plane; a reflection reverses orientation; and a shear slides parallel lines relative to one another. These operations can combine in one matrix.
+
+::: {.example}
+**Worked example.** For $A=\operatorname{diag}(2,1)$, $(x,y)$ maps to $(2x,y)$. The unit square becomes a rectangle of width $2$ and height $1$. The horizontal basis vector doubles; the vertical one stays fixed.
+:::
+
+::: {.important}
+**Signed area.** The determinant $\det A=ad-bc$ is the signed area scale factor. Ordinary areas scale by $|\det A|$. A negative determinant reverses orientation. When $\det A=0$, the image is a line or point, so two-dimensional area collapses.
+:::
+
+```{=html}
+<div id="transform"></div>
+```
+
+**Investigate.** Compare Stretch and Shear. Can two different transformations have the same determinant? Predict the image of the square under Singular matrix before selecting it.
+
+## 2. What is an eigenvector?
+
+For the initial matrix $A=\operatorname{diag}(2,1)$, compare $(1,0)^T$, $(0,1)^T$, and $(1,1)^T$. Their images are $(2,0)^T$, $(0,1)^T$, and $(2,1)^T$. The first two stay on their original lines. The third does not: its coordinates no longer have the same ratio. We now give the special directions a name.
+
+::: {.definition}
+**Eigenpair.** For a square matrix $A$, a nonzero vector $\mathbf v$ is an eigenvector of $A$ with eigenvalue $\lambda$ if
+$$\boxed{A\mathbf v=\lambda\mathbf v}.$$
+Here $\lambda$ is a scalar, and $A\mathbf v$ is the transformed vector. We first work with real vectors and real eigenvalues; later we allow complex coordinates. The line through $\mathbf v$ is invariant: its image remains on that line, possibly reversing direction or collapsing to zero.
+:::
+
+For real eigenvalues, $|\lambda|$ determines length scaling and the sign determines direction:
+
+- $\lambda>1$: stretching without reversal.
+- $0<\lambda<1$: contraction without reversal.
+- $\lambda=1$: the vector stays fixed.
+- $\lambda<0$: reversal, together with scaling by $|\lambda|$.
+- $\lambda=0$: the nonzero eigenvector maps to zero.
+
+::: {.common-mistake}
+**Common mistake.** The zero vector is never an eigenvector, although a nonzero eigenvector can have zero image. A negative eigenvalue need not shrink vectors: $\lambda=-2$ reverses and doubles their length.
+:::
+
+Use the unit vector $\mathbf v=(\cos\theta,\sin\theta)^T$. In the plane, $\det[\mathbf v,A\mathbf v]=0$ precisely when the two vectors are linearly dependent. Numerical experiments use a tolerance; near alignment is evidence to investigate, rather than an exact symbolic proof.
+
+
+::: {.prediction}
+**Predict first.** A quarter-turn preserves lengths. Does that mean it has real eigenvectors? Make a prediction, then select Rotation in the experiment.
+
+<details><summary>Reveal explanation</summary><p>No. Preserving a length is different from preserving a line. A 90° rotation sends every nonzero real vector off its original line. Its eigenvalues are +i and −i, so its eigenvectors require complex coordinates.</p></details>
+:::
+
+```{=html}
+<div id="directions"></div>
+```
+
+**Investigate.** With Stretch, find both eigendirections. With Reflection, locate a direction with negative eigenvalue. With Shear, reveal the eigenvectors: why is there only one independent direction? With Identity, every direction works.
+
+## 3. Calculating eigenvalues
+
+Start from the definition. The identity $I$ leaves every vector unchanged, so $\lambda\mathbf v=(\lambda I)\mathbf v$. Subtract and factor the common vector:
+
+$$\begin{aligned}
+A\mathbf v&=\lambda\mathbf v,\\
+A\mathbf v-\lambda I\mathbf v&=\mathbf0,\\
+(A-\lambda I)\mathbf v&=\mathbf0.
+\end{aligned}$$
+
+If $A-\lambda I$ were invertible, multiplying by its inverse would force $\mathbf v=\mathbf0$, which is forbidden. Conversely, a singular square matrix has a nontrivial nullspace: at least one nonzero vector solves the homogeneous system.
+
+::: {.theorem}
+**Characteristic equation.** A square homogeneous system has a nonzero solution exactly when its coefficient matrix is singular. Therefore eigenvalues satisfy $\det(A-\lambda I)=0$.
+:::
+
+For a $2\times2$ matrix, expand the determinant step by step:
+
+$$\begin{aligned}
+0&=\det\begin{bmatrix}a-\lambda&b\\c&d-\lambda\end{bmatrix}\\
+&=(a-\lambda)(d-\lambda)-bc\\
+&=\lambda^2-(a+d)\lambda+(ad-bc).
+\end{aligned}$$
+
+Write $\tau=\operatorname{tr}A=a+d$ and $\delta=\det A=ad-bc$. The quadratic formula gives
+
+$$\boxed{\lambda_{1,2}=\frac{a+d\pm\sqrt{(a+d)^2-4(ad-bc)}}{2}}.$$
+
+The discriminant $D=\tau^2-4\delta$ distinguishes three cases: $D>0$ gives two distinct real roots; $D=0$ gives a repeated real root; and $D<0$ gives a complex-conjugate pair.
+
+::: {.example}
+**Worked example: calculate, then verify.** Let $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. Expand and factor:
+
+$$\det(A-\lambda I)=(2-\lambda)^2-1
+=\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1).$$
+
+The roots are $3$ and $1$. For $\lambda=3$,
+
+$$(A-3I)\begin{bmatrix}x\\y\end{bmatrix}
+=\begin{bmatrix}-x+y\\x-y\end{bmatrix}=\mathbf0,$$
+
+so $y=x$ and the nonzero solutions are $t(1,1)^T$, $t\ne0$. For $\lambda=1$, $(A-I)\mathbf v=\mathbf0$ reduces to $x+y=0$, giving nonzero multiples of $(1,-1)^T$.
+
+Check directly:
+$$A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}
+=3\begin{bmatrix}1\\1\end{bmatrix},\qquad
+A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}.$$
+
+The line $y=x$ stretches by $3$; the line $y=-x$ stays fixed. These substitutions verify both the algebra and its geometric meaning.
+:::
+
+```{=html}
+<div id="spectrum"></div>
+```
+
+### Complex and repeated eigenvalues
+
+A quarter-turn $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has polynomial $\lambda^2+1$, hence eigenvalues $\pm i$. There are no real eigenvectors: no nonzero real vector is parallel to its image. Complex eigenvectors exist when we allow complex coordinates.
+
+Repeated roots require another calculation. For $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, the only eigenspace is $\operatorname{span}\{(1,0)^T\}$. This matrix is **defective**. In contrast, $A=I$ has the same repeated eigenvalue $1$, but two independent eigenvectors: its eigenspace is the whole plane. For a $2\times2$ matrix with a repeated real root, this two-dimensional case occurs exactly when $A=\lambda I$.
+
+### Do eigenvectors have to be perpendicular?
+
+No. The symmetric matrix in the worked example has perpendicular eigendirections, but a general real matrix need not. For $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$, eigenvectors $(1,0)^T$ and $(1,-1)^T$ have eigenvalues $2$ and $1$. Their dot product is $1$, not $0$. Distinct eigenvalues give independent eigenvectors, which need not be orthogonal.
+
+## 4. Eigenvalues and stability
+
+Consider the continuous-time system
+
+$$\frac{d\mathbf x}{dt}=A\mathbf x,\qquad \dot x=ax+by,\quad \dot y=cx+dy.$$
+
+Along a real eigenvector, a solution is $\mathbf x(t)=c e^{\lambda t}\mathbf v$. Differentiating verifies this: $\dot{\mathbf x}=\lambda c e^{\lambda t}\mathbf v=A\mathbf x$. Thus negative real parts produce decay, positive real parts produce growth, and imaginary parts produce oscillation.
+
+| Eigenvalue pattern | Behavior near the origin | Example matrix |
+|---|---|---|
+| Both real and negative | Asymptotically stable node | $\operatorname{diag}(-1,-2)$ |
+| Both real and positive | Unstable node | $\operatorname{diag}(1,2)$ |
+| Opposite signs | Unstable saddle | $\operatorname{diag}(1,-1)$ |
+| Complex, negative real part | Asymptotically stable spiral | $\begin{bmatrix}-1&-1\\1&-1\end{bmatrix}$ |
+| Complex, positive real part | Unstable spiral | $\begin{bmatrix}1&-1\\1&1\end{bmatrix}$ |
+| Nonzero purely imaginary pair | Center; stable, not asymptotically stable | $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
+
+::: {.important}
+**Boundary cases matter.** A zero eigenvalue prevents asymptotic stability. One zero and one negative eigenvalue give a stable line of equilibria. The zero matrix leaves every point fixed. A nonzero nilpotent matrix such as $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has two zero eigenvalues but solutions $(x_0+t y_0,y_0)$ can grow, so the origin is unstable. A repeated nonzero eigenvalue may introduce a polynomial factor, but its real part still determines eventual decay or growth.
+:::
+
+```{=html}
+<div id="stability"></div>
+```
+
+**Investigate.** Compare Rotation with a matrix whose diagonal entries are both $-1$. What changes when they are both $1$? Then try $a=d=c=0$, $b=1$ and explain why zero real parts alone do not guarantee stability.
+
+The plot evaluates the exact matrix exponential, rather than an explicit Euler approximation. Gray arrows show direction, not speed. Trajectories stop at the edge of the viewing window. For nonlinear systems, zero-real-part eigenvalues of a linearization require further analysis; the conclusions here concern the linear system itself.
+
+## 5. Practice and check your reasoning
+
+Start with a direct calculation, then interpret a rotation, construct a saddle, and compare repeated roots. State your reasoning before checking. Hints and worked solutions are available without recording your responses. Numerical fields accept numbers, not expressions such as `sqrt(2)`.
+
+```{=html}
+<div id="exercises"></div>
+<noscript>The experiments and answer checking require JavaScript. All theory is readable above; printable exercises and answers are available in the lesson notes source.</noscript>
+<script type="module" src="../../assets/js/lessons/eigenvalues.js"></script>
+```
+
+## Chapter summary
+
+An eigenvector is a nonzero invariant direction with $A\mathbf v=\lambda\mathbf v$. Find eigenvalues from $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$, then solve a homogeneous system for each eigenspace. Repeated roots do not determine eigenspace dimension. Complex roots describe behavior that has no real invariant line. For continuous-time systems, the real parts control exponential growth and decay, with careful treatment needed at zero real part.
+
+**Before moving on:** explain why $\det A<0$ always gives a saddle in two dimensions, and why a negative discrete transformation eigenvalue does not mean instability in the continuous-time system.
+
+
+```{=html}
+<section class="reflection" aria-labelledby="eigenvalues-reflection-title">
+<h3 id="eigenvalues-reflection-title">Explain it in your own words</h3>
+<p>Why does finding the roots of the characteristic polynomial not finish the job of understanding a transformation?</p>
+<label for="eigenvalues-reasoning">Your reasoning (optional)</label>
+<textarea id="eigenvalues-reasoning" rows="3" aria-describedby="eigenvalues-reflection-note"></textarea>
+<p class="reflection-note" id="eigenvalues-reflection-note">This is a self-check. Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>The roots give scaling or growth rates, but we also need the eigenspaces to know the directions they belong to. With a repeated root, we must check how many independent eigenvectors exist. The same repeated eigenvalue can occur for a scalar matrix or for a defective shear.</p></details>
+</section>
+```
+
+[Download printable notes (PDF)](../../assets/notes/eigenvalues.pdf) · [Notes source](eigenvalues-notes.qmd)
+
+[Next lesson: Matrix diagonalization](diagonalization.qmd){.button .primary}

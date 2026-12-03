@@ -1,0 +1,142 @@
+/* Quarto emits Bootstrap dropdowns; keep its click, keyboard, and touch model. */
+.navbar .dropdown {
+  position: relative;
+}
+.navbar .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  border-radius: 6px;
+}
+.navbar .dropdown-toggle::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin: -0.25rem 0 0 0.1rem;
+  transition: transform 0.16s ease;
+}
+.navbar .dropdown-toggle[aria-expanded="true"] {
+  color: var(--accent-primary) !important;
+  background: var(--surface);
+}
+.navbar .dropdown-toggle[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+  margin-top: 0.2rem;
+}
+.navbar .dropdown-menu {
+  --bs-dropdown-bg: var(--surface-raised);
+  --bs-dropdown-color: var(--text-primary);
+  --bs-dropdown-link-color: var(--text-primary);
+  --bs-dropdown-link-hover-color: var(--accent-primary);
+  --bs-dropdown-link-hover-bg: var(--surface);
+  --bs-dropdown-link-active-bg: var(--surface);
+  --bs-dropdown-link-active-color: var(--accent-primary);
+  min-width: 19rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  margin-top: 0.15rem;
+  padding: 0.45rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px #17243a15;
+  line-height: 1.4;
+}
+.navbar .dropdown-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  border-radius: 5px;
+  white-space: normal;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+.navbar .dropdown-item:focus-visible {
+  outline-offset: -3px;
+}
+.navbar .dropdown-item.active,
+.navbar .dropdown-item[aria-current="page"] {
+  font-weight: 650;
+  color: var(--accent-primary);
+  background: var(--surface);
+  box-shadow: inset 3px 0 var(--accent-primary);
+}
+.navbar .dropdown-divider {
+  border-color: var(--border);
+  margin: 0.4rem;
+  opacity: 1;
+}
+.navbar .nav-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+body.quarto-dark .navbar .dropdown-menu {
+  box-shadow: 0 8px 24px #00000040;
+}
+@media (max-width: 991.98px) {
+  .navbar .navbar-collapse {
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+  }
+  .navbar .dropdown-menu {
+    position: static;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    margin: 0.15rem 0 0.65rem;
+    box-shadow: none;
+  }
+  .navbar .dropdown-item {
+    padding-left: 1rem;
+  }
+  .navbar .navbar-nav {
+    padding-top: 0.65rem;
+  }
+  .navbar .quarto-navbar-tools {
+    padding-top: 0.4rem;
+  }
+  .navbar .navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem;
+  }
+}
+@media (max-width: 374px) {
+  .navbar {
+    padding-inline: 0.6rem;
+  }
+  .navbar-title {
+    font-size: 0.85rem;
+  }
+  .navbar-brand-logo {
+    margin-right: 0.3rem;
+  }
+  .navbar-logo {
+    width: 24px;
+    max-height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .dropdown-toggle::after,
+  .navbar .dropdown-item {
+    transition: none;
+  }
+}
+
+/* Anchor the desktop menu to its own trigger, rather than the navbar edge. */
+@media (min-width: 992px) {
+  .navbar .dropdown-menu {
+    position: absolute;
+    inset: 100% auto auto 0 !important;
+    transform: none !important;
+    margin-top: 0.25rem;
+  }
+}

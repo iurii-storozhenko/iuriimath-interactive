@@ -1,0 +1,166 @@
+---
+title: "Eigenvalues and Eigenvectors — Printable Notes"
+format:
+  pdf:
+    toc: true
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{tikz}
+---
+
+## Learning objectives
+
+By the end, you should be able to define eigenvalues and eigenvectors, calculate the eigenvalues of a $2\times2$ matrix, interpret their signs and magnitudes, explain complex roots, and relate eigenvalues to continuous-time stability.
+
+You will need matrix multiplication, determinants, and the quadratic formula. Work through the experiments in order: predict, change a parameter, then explain the result.
+
+## 1. Linear transformations
+
+A matrix acts on a vector by taking linear combinations of its coordinates:
+
+$$\mathbf y=A\mathbf x,\qquad A=\begin{bmatrix}a&b\\c&d\end{bmatrix},\quad \mathbf x=\begin{bmatrix}x\\y\end{bmatrix},\qquad A\mathbf x=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}.$$
+
+The columns of $A$ are the images of the basis vectors $\mathbf e_1=(1,0)^T$ and $\mathbf e_2=(0,1)^T$. Once we know these two images, we know the entire linear transformation.
+
+A diagonal matrix scales coordinate directions; a rotation turns the plane; a reflection reverses orientation; and a shear slides parallel lines relative to one another. These operations can combine in one matrix.
+
+::: {.example}
+**Worked example.** For $A=\operatorname{diag}(2,1)$, $(x,y)$ maps to $(2x,y)$. The unit square becomes a rectangle of width $2$ and height $1$. The horizontal basis vector doubles; the vertical one stays fixed.
+:::
+
+::: {.important}
+**Signed area.** The determinant $\det A=ad-bc$ is the signed area scale factor. Ordinary areas scale by $|\det A|$. A negative determinant reverses orientation. When $\det A=0$, the image is a line or point, so two-dimensional area collapses.
+:::
+
+
+
+
+## 2. What is an eigenvector?
+
+::: {.definition}
+**Eigenpair.** A nonzero vector $\mathbf v$ is an eigenvector of $A$ with eigenvalue $\lambda$ if
+$$\boxed{A\mathbf v=\lambda\mathbf v}.$$
+The line through $\mathbf v$ is invariant: its image remains on that line, possibly reversing direction or collapsing to zero.
+:::
+
+For real eigenvalues, $|\lambda|$ determines length scaling and the sign determines direction:
+
+- $\lambda>1$: stretching without reversal.
+- $0<\lambda<1$: contraction without reversal.
+- $\lambda=1$: the vector stays fixed.
+- $\lambda<0$: reversal, together with scaling by $|\lambda|$.
+- $\lambda=0$: the nonzero eigenvector maps to zero.
+
+::: {.common-mistake}
+**Common mistake.** The zero vector is never an eigenvector, although a nonzero eigenvector can have zero image. A negative eigenvalue need not shrink vectors: $\lambda=-2$ reverses and doubles their length.
+:::
+
+For a geometric test, use the unit vector $\mathbf v=(\cos\theta,\sin\theta)^T$. In the plane, $\det[\mathbf v,A\mathbf v]=0$ precisely when the two vectors are linearly dependent. The determinant vanishes exactly on an eigendirection; numerical calculations require a tolerance.
+
+
+
+
+## 3. Calculating eigenvalues
+
+Start from the definition and move everything to one side:
+
+$$A\mathbf v=\lambda\mathbf v
+\quad\Longrightarrow\quad
+(A-\lambda I)\mathbf v=\mathbf 0.$$
+
+::: {.theorem}
+**Characteristic equation.** A square homogeneous system has a nonzero solution exactly when its coefficient matrix is singular. Therefore eigenvalues satisfy $\det(A-\lambda I)=0$.
+:::
+
+For a $2\times2$ matrix, expand the determinant step by step:
+
+$$\begin{aligned}
+0&=\det\begin{bmatrix}a-\lambda&b\\c&d-\lambda\end{bmatrix}\\
+&=(a-\lambda)(d-\lambda)-bc\\
+&=\lambda^2-(a+d)\lambda+(ad-bc).
+\end{aligned}$$
+
+Write $\tau=\operatorname{tr}A=a+d$ and $\delta=\det A=ad-bc$. The quadratic formula gives
+
+$$\boxed{\lambda_{1,2}=\frac{a+d\pm\sqrt{(a+d)^2-4(ad-bc)}}{2}}.$$
+
+The discriminant $D=\tau^2-4\delta$ distinguishes three cases: $D>0$ gives two distinct real roots; $D=0$ gives a repeated real root; and $D<0$ gives a complex-conjugate pair.
+
+::: {.example}
+**Worked example.** For $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, $\tau=4$ and $\delta=3$. Thus $p(\lambda)=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)$. Solving $(A-\lambda I)\mathbf v=0$ gives eigenspaces $\operatorname{span}\{(1,-1)^T\}$ for $\lambda=1$, and $\operatorname{span}\{(1,1)^T\}$ for $\lambda=3$.
+:::
+
+
+
+### Complex and repeated eigenvalues
+
+A quarter-turn $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has polynomial $\lambda^2+1$, hence eigenvalues $\pm i$. There are no real eigenvectors: no nonzero real vector is parallel to its image. Complex eigenvectors exist when we allow complex coordinates.
+
+Repeated roots require another calculation. For $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, the only eigenspace is $\operatorname{span}\{(1,0)^T\}$. This matrix is **defective**. In contrast, $A=I$ has the same repeated eigenvalue $1$, but two independent eigenvectors: its eigenspace is the whole plane. For a $2\times2$ matrix with a repeated real root, this two-dimensional case occurs exactly when $A=\lambda I$.
+
+## 4. Eigenvalues and stability
+
+Consider the continuous-time system
+
+$$\frac{d\mathbf x}{dt}=A\mathbf x,\qquad \dot x=ax+by,\quad \dot y=cx+dy.$$
+
+Along a real eigenvector, a solution is $\mathbf x(t)=c e^{\lambda t}\mathbf v$. Differentiating verifies this: $\dot{\mathbf x}=\lambda c e^{\lambda t}\mathbf v=A\mathbf x$. Thus negative real parts produce decay, positive real parts produce growth, and imaginary parts produce oscillation.
+
+| Eigenvalue pattern | Behavior near the origin | Example matrix |
+|---|---|---|
+| Both real and negative | Asymptotically stable node | $\operatorname{diag}(-1,-2)$ |
+| Both real and positive | Unstable node | $\operatorname{diag}(1,2)$ |
+| Opposite signs | Unstable saddle | $\operatorname{diag}(1,-1)$ |
+| Complex, negative real part | Asymptotically stable spiral | $\begin{bmatrix}-1&-1\\1&-1\end{bmatrix}$ |
+| Complex, positive real part | Unstable spiral | $\begin{bmatrix}1&-1\\1&1\end{bmatrix}$ |
+| Nonzero purely imaginary pair | Center; stable, not asymptotically stable | $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
+
+::: {.important}
+**Boundary cases matter.** A zero eigenvalue prevents asymptotic stability. One zero and one negative eigenvalue give a stable line of equilibria. The zero matrix leaves every point fixed. A nonzero nilpotent matrix such as $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has two zero eigenvalues but solutions $(x_0+t y_0,y_0)$ can grow, so the origin is unstable. A repeated nonzero eigenvalue may introduce a polynomial factor, but its real part still determines eventual decay or growth.
+:::
+
+
+
+
+For nonlinear systems, zero-real-part eigenvalues of a linearization require further analysis; the conclusions here concern the linear system itself.
+
+
+## Exercises
+
+1. Find the eigenvalues of $\operatorname{diag}(2,3)$.
+2. Is $(1,1)^T$ an eigenvector of $\begin{bmatrix}2&1\\1&2\end{bmatrix}$? Find its eigenvalue.
+3. Find the eigenvalues of $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Why are they complex?
+4. Construct a matrix with opposite-sign eigenvalues and classify its differential equation.
+5. For $\begin{bmatrix}1&1\\0&1\end{bmatrix}$, find the eigenvalue and eigenspace dimension.
+
+## Answers
+
+1. The eigenvalues are $2$ and $3$, the diagonal entries.
+2. Yes: $A(1,1)^T=(3,3)^T=3(1,1)^T$.
+3. The polynomial is $\lambda^2+1$, so the roots are $\pm i$. A quarter-turn has no invariant real line.
+4. For example $\operatorname{diag}(1,-1)$ gives a saddle: one mode grows and the other decays.
+5. The repeated root is $1$; solving $(A-I)v=0$ gives $y=0$. The eigenspace has dimension one.
+
+## Representative geometry
+
+The dashed square is the unit square. Its image under $\operatorname{diag}(2,1)$ is the solid rectangle. The second panel shows sample trajectories of $\dot x=-x$, $\dot y=-y$, pointing toward the origin.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[->] (-.3,0)--(2.7,0) node[right] {$x$};
+\draw[->] (0,-.3)--(0,1.6) node[above] {$y$};
+\draw[thick,blue] (0,0) rectangle (2,1);
+\draw[dashed,thick] (0,0) rectangle (1,1);
+\node at (1,-.5) {$A=\operatorname{diag}(2,1)$};
+\begin{scope}[xshift=6cm]
+\draw[->] (-1.5,0)--(1.5,0) node[right] {$x$};
+\draw[->] (0,-1.5)--(0,1.5) node[above] {$y$};
+\foreach \x/\y in {1/1,-1/1,1/-1,-1/-1,1/.4,-1/-.4}
+  \draw[blue,->] (\x,\y)--({.2*\x},{.2*\y});
+\node at (0,-1.9) {$A=-I$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+```

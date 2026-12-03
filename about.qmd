@@ -1,0 +1,11 @@
+---
+title: About IuriiMath Interactive
+---
+
+Mathematics becomes clearer when you can test an idea. This open-source textbook pairs undergraduate theory with experiments that run directly in your browser, without an account or backend.
+
+Read a definition, predict a result, then move a slider and explain what changed. Every visualization is grounded in the same mathematical calculations shown in the lesson.
+
+The first four chapters cover matrix dimensions, matrix operations, eigenvalues and eigenvectors, and diagonalization. Future chapters may cover calculus, differential equations, probability, numerical methods, geometry, mathematical physics, and engineering mathematics.
+
+[IuriiMath](https://iuriimath.com) · [Source and issues](https://github.com/iurii-storozhenko/iuriimath-interactive)

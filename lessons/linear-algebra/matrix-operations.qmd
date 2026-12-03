@@ -1,0 +1,168 @@
+---
+title: "Matrix Operations"
+subtitle: "Add entries, scale matrices, and discover the row–column rule"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 2 of 4</span></nav>
+```
+
+
+::: {.lesson-intro}
+Matrix operations have rules that reflect their structure. Learn when an operation is defined, how to compute it, and why matrix multiplication behaves differently from ordinary number multiplication.
+:::
+
+[Prerequisite: matrices and their dimensions](matrices.qmd)
+
+A shop records the quantities of two products sold at two locations. Adding two days of sales should combine the same product at the same location. Applying a sequence of transformations is a different task: the output of one becomes the input of another. This is why matrices have more than one kind of multiplication.
+
+## Learning objectives
+
+Add and subtract matrices of equal size, multiply a matrix by a scalar, check multiplication dimensions, calculate a product using row–column dot products, and distinguish $AB$ from $BA$.
+
+## 1. Addition and subtraction
+
+::: {.definition}
+If $A,B\in\mathbb R^{m\times n}$, their sum and difference are defined entry by entry:
+$$(A+B)_{ij}=a_{ij}+b_{ij},\qquad (A-B)_{ij}=a_{ij}-b_{ij}.$$
+The result is another $m\times n$ matrix. Both dimensions must match.
+:::
+
+::: {.example}
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}+
+\begin{bmatrix}5&6\\7&8\end{bmatrix}
+=\begin{bmatrix}6&8\\10&12\end{bmatrix}.$$
+For subtraction, the same positions are paired, giving
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}-
+\begin{bmatrix}5&6\\7&8\end{bmatrix}
+=\begin{bmatrix}-4&-4\\-4&-4\end{bmatrix}.$$
+:::
+
+A $2\times3$ matrix cannot be added to a $3\times2$ matrix, even though both have six entries. There is no matching entry in every position. For matrices of the same size, addition is commutative and associative: $A+B=B+A$ and $(A+B)+C=A+(B+C)$.
+
+## 2. Scalar multiplication
+
+A **scalar** is a number. Multiplication by a scalar $k$ changes every entry:
+
+$$(kA)_{ij}=ka_{ij},\qquad
+-2\begin{bmatrix}1&-3\\0&2\end{bmatrix}
+=\begin{bmatrix}-2&6\\0&-4\end{bmatrix}.$$
+
+The dimensions remain unchanged. Multiplying by zero gives a zero matrix of the same size; multiplying by $-1$ changes every sign. Subtraction can also be written as $A-B=A+(-1)B$.
+
+```{=html}
+<div id="entry-operations"></div>
+```
+
+**Investigate.** Change one entry of $A$. Which entries of $A+B$ change? Select $kA$, then move $k$ through zero. Explain why changing $B$ has no effect in that mode.
+
+## 3. Matrix multiplication: check the shape first
+
+::: {.definition}
+If $A$ is $m\times r$ and $B$ is $r\times n$, then their product $C=AB$ has size $m\times n$, with
+$$\boxed{c_{ij}=\sum_{k=1}^{r}a_{ik}b_{kj}}.$$
+Each output entry is the dot product of row $i$ of $A$ with column $j$ of $B$.
+:::
+
+The inner dimensions must match because each row of $A$ and each column of $B$ must contain the same number of terms:
+
+$$\underbrace{(m\times r)}_{A}\;\underbrace{(r\times n)}_{B}
+\quad\longrightarrow\quad\underbrace{(m\times n)}_{AB}.$$
+
+::: {.example}
+For $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $B=\begin{bmatrix}5&6\\7&8\end{bmatrix}$, compute one row at a time:
+$$\begin{aligned}
+c_{11}&=1\cdot5+2\cdot7=19,&c_{12}&=1\cdot6+2\cdot8=22,\\
+c_{21}&=3\cdot5+4\cdot7=43,&c_{22}&=3\cdot6+4\cdot8=50.
+\end{aligned}$$
+Thus $AB=\begin{bmatrix}19&22\\43&50\end{bmatrix}$.
+:::
+
+
+::: {.prediction}
+**Predict first.** A is 2 × 3 and B is 3 × 4. If AB exists, must BA also exist? Try those dimensions in the experiment.
+
+<details><summary>Reveal explanation</summary><p>AB exists and has size 2 × 4: the inner dimensions are both 3. BA would pair rows containing 4 entries with columns containing 2 entries, so it is not defined. The order controls both the calculation and whether a product is possible.</p></details>
+:::
+
+```{=html}
+<div id="matrix-multiplication"></div>
+```
+
+**Investigate.** With the initial $2\times3$ and $3\times2$ shapes, select each result entry and trace its calculation. Change the number of rows of $B$ to $2$: why does the product stop being defined? Restore it to $3$, then change the number of columns of $B$. What happens to the output shape?
+
+::: {.common-mistake}
+**Matrix multiplication is not entrywise multiplication.** The top-left entry of $AB$ uses a whole row and column, not just $a_{11}b_{11}$. An entrywise product is a different operation, sometimes called the Hadamard product.
+:::
+
+### Where does the row–column rule come from?
+
+For two coordinates, write $\mathbf z=B\mathbf x$, then $\mathbf y=A\mathbf z$. Substituting the expressions for $z_1$ and $z_2$ into $y_1$ gives
+
+$$\begin{aligned}
+y_1&=a_{11}z_1+a_{12}z_2\\
+&=a_{11}(b_{11}x_1+b_{12}x_2)+a_{12}(b_{21}x_1+b_{22}x_2)\\
+&=(a_{11}b_{11}+a_{12}b_{21})x_1+(a_{11}b_{12}+a_{12}b_{22})x_2.
+\end{aligned}$$
+
+The coefficients of $x_1$ and $x_2$ are exactly the two dot products that form row 1 of $AB$. The same argument applies to every row and any compatible dimensions. Matrix multiplication encodes composition, rather than an arbitrary entry rule.
+
+## 4. Why order matters
+
+For the matrices in the worked example,
+
+$$AB=\begin{bmatrix}19&22\\43&50\end{bmatrix},\qquad
+BA=\begin{bmatrix}23&34\\31&46\end{bmatrix}.$$
+
+Both products exist, but they differ. Matrix multiplication is generally **not commutative**. For rectangular matrices, $AB$ and $BA$ may have different sizes, or one may not exist at all. For example, if $A$ is $2\times3$ and $B$ is $3\times4$, then $AB$ is $2\times4$, but $BA$ is not defined.
+
+This follows from composition. If $\mathbf z=B\mathbf x$ and $\mathbf y=A\mathbf z$, then $\mathbf y=AB\mathbf x$: the rightmost transformation acts first. Reversing the order changes the process.
+
+## 5. Useful algebraic rules
+
+For matrices whose dimensions make the expressions meaningful:
+
+| Rule | Identity |
+|---|---|
+| Associativity of multiplication | $(AB)C=A(BC)$ |
+| Distribution over addition | $A(B+C)=AB+AC$ |
+| Distribution on the other side | $(A+B)C=AC+BC$ |
+| Identity matrices | $I_m A=A=A I_n$ for $A\in\mathbb R^{m\times n}$ |
+| Transpose of a sum | $(A+B)^T=A^T+B^T$ |
+| Transpose of a product | $(AB)^T=B^TA^T$ |
+
+Associativity changes parentheses, not order. The transpose rule reverses the order of the factors; dimensions provide a useful check.
+
+::: {.important}
+**Do not divide by a matrix.** If a square matrix has an inverse, multiplication by that inverse can solve equations, but the side matters. From $AX=B$, multiply on the left by $A^{-1}$ to get $X=A^{-1}B$. From $XA=B$, multiply on the right to get $X=BA^{-1}$. Not every square matrix has an inverse.
+:::
+
+## 6. Practice
+
+For Exercises 1 and 3, use $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $B=\begin{bmatrix}5&6\\7&8\end{bmatrix}$. For Exercise 2, suppose $A$ is $2\times3$ and $B$ is $3\times4$.
+
+```{=html}
+<div id="operations-exercises"></div>
+<noscript>JavaScript enables the experiments and checked exercises. The theory and worked calculations remain readable without it.</noscript>
+<script type="module" src="../../assets/js/lessons/matrix-operations.js"></script>
+```
+
+## Chapter summary
+
+Addition and subtraction require equal shapes and combine corresponding entries. Scalar multiplication changes every entry without changing the shape. Matrix multiplication requires matching inner dimensions and computes row–column dot products. Its output uses the outer dimensions. Check shapes before calculating, and preserve factor order.
+
+
+```{=html}
+<section class="reflection" aria-labelledby="operations-reflection-title">
+<h3 id="operations-reflection-title">Explain it in your own words</h3>
+<p>Why is “multiply the matching entries” a reasonable rule for a different operation, but not for composing linear transformations?</p>
+<label for="operations-reasoning">Your reasoning (optional)</label>
+<textarea id="operations-reasoning" rows="3" aria-describedby="operations-reflection-note"></textarea>
+<p class="reflection-note" id="operations-reflection-note">This is a self-check. Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>Entrywise multiplication pairs only matching positions and needs equal shapes. Composition must account for every intermediate coordinate: each input can contribute through several paths. Summing a row–column dot product combines those contributions and permits compatible rectangular shapes.</p></details>
+</section>
+```
+
+[Next: Eigenvalues and eigenvectors](eigenvalues.qmd){.button .primary}
+
+[Previous: Matrices and their dimensions](matrices.qmd) · [All linear algebra lessons](index.qmd)

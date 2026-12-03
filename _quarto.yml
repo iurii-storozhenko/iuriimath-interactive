@@ -1,0 +1,67 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "lessons/**/*.qmd"
+    - "!lessons/linear-algebra/eigenvalues-notes.qmd"
+  resources:
+    - assets/
+    - lessons/linear-algebra/eigenvalues-notes.qmd
+website:
+  title: IuriiMath Interactive
+  favicon: assets/images/logo.svg
+  navbar:
+    pinned: true
+    collapse-below: lg
+    tools-collapse: true
+    logo: assets/images/logo.svg
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Lessons
+        menu:
+          - text: Browse all lessons
+            href: lessons/index.qmd
+          - text: "---"
+          - text: Linear algebra
+            href: lessons/linear-algebra/index.qmd
+          - text: Matrices and their dimensions
+            href: lessons/linear-algebra/matrices.qmd
+          - text: Matrix operations
+            href: lessons/linear-algebra/matrix-operations.qmd
+          - text: Eigenvalues and eigenvectors
+            href: lessons/linear-algebra/eigenvalues.qmd
+          - text: Matrix diagonalization
+            href: lessons/linear-algebra/diagonalization.qmd
+      - href: about.qmd
+        text: About
+      - href: https://iuriimath.com
+        text: IuriiMath
+  page-footer:
+    left: "© IuriiMath · Mathematics you can explore."
+    right:
+      - text: IuriiMath
+        href: https://iuriimath.com
+      - text: GitHub
+        href: https://github.com/iurii-storozhenko/iuriimath-interactive
+format:
+  html:
+    grid:
+      body-width: 980px
+      margin-width: 220px
+      gutter-width: 2rem
+    theme:
+      light: cosmo
+      dark: darkly
+    include-before-body: _includes/skip-link.html
+    include-after-body: _includes/site-scripts.html
+    css:
+      - assets/css/main.css
+      - assets/css/navigation.css
+      - assets/css/lessons.css
+      - assets/css/interactive.css
+    html-math-method: mathjax
+    toc: true
+    smooth-scroll: false
+lang: en

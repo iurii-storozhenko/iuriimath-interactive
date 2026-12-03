@@ -1,0 +1,325 @@
+.definition,
+.theorem,
+.example,
+.important,
+.common-mistake {
+  padding: var(--space-5) var(--panel-padding);
+  margin: var(--space-6) 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-secondary);
+  border-radius: 0 8px 8px 0;
+}
+.definition > :last-child,
+.theorem > :last-child,
+.example > :last-child,
+.important > :last-child,
+.common-mistake > :last-child {
+  margin-bottom: 0;
+}
+.theorem {
+  border-left-color: var(--accent-primary);
+}
+.common-mistake {
+  border-left-color: var(--warning);
+}
+.lesson-intro {
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-8);
+}
+.lesson-intro p {
+  margin: 0;
+}
+.exercise-list {
+  display: grid;
+  gap: var(--space-6);
+  margin-block: var(--space-6);
+}
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border: 1px solid var(--border);
+  padding: var(--panel-padding);
+  border-radius: var(--radius);
+  margin: 0;
+  min-width: 0;
+  background: var(--surface-raised);
+}
+.exercise h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.exercise-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+.exercise label {
+  display: grid;
+  grid-template-rows: 1fr var(--control-height);
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.exercise label > span {
+  min-width: 0;
+  align-self: end;
+}
+.exercise input,
+.exercise select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.exercise select {
+  padding-right: 2.6rem;
+}
+.exercise .actions {
+  margin: 0;
+  gap: var(--space-3);
+}
+.exercise .actions button {
+  min-height: var(--control-height);
+}
+.exercise > .feedback,
+.exercise > .exercise-help {
+  margin: 0;
+}
+.feedback {
+  color: var(--accent-secondary);
+  margin: 0;
+  font-size: 0.92rem;
+}
+.feedback:empty,
+.exercise-help:empty {
+  display: none;
+}
+.exercise-help {
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding-top: var(--space-4);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+details {
+  margin: var(--space-3) 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 550px) {
+  .exercise-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lesson-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-6);
+}
+.lesson-path a {
+  text-decoration: none;
+}
+.prediction {
+  margin: var(--space-6) 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+}
+.prediction > p {
+  margin-bottom: 0.75rem;
+}
+.prediction details {
+  margin: 0;
+}
+.prediction summary {
+  color: var(--accent-primary);
+  min-height: 44px;
+  display: list-item;
+  padding-block: 0.5rem;
+  font-size: 0.95rem;
+}
+.prediction details > p {
+  margin: 0.5rem 0 0;
+}
+.reflection {
+  margin: var(--space-8) 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+.reflection label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+.reflection textarea {
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--background);
+  font: inherit;
+  resize: vertical;
+}
+.reflection .reflection-note {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.reflection summary {
+  padding-block: 0.6rem;
+  min-height: 44px;
+  color: var(--accent-primary);
+}
+.feedback[data-state] {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--accent-secondary);
+  background: var(--surface);
+  border-radius: 0 5px 5px 0;
+}
+.feedback[data-state="correct"] {
+  color: var(--success);
+  border-color: var(--success);
+}
+.feedback[data-state="retry"],
+.feedback[data-state="incomplete"] {
+  color: var(--text-primary);
+  border-color: var(--warning);
+}
+
+/* Inline matrices keep proper math layout without forcing the heading off-screen. */
+.exercise h3 mjx-container {
+  font-size: 95% !important;
+}
+.exercise-help mjx-container {
+  max-width: 100%;
+}
+
+/* Inline math has intrinsic height; it should not contribute display-equation margins. */
+.exercise mjx-container:not([display="true"]) {
+  margin-block: 0 !important;
+}
+.exercise h3 mjx-container {
+  vertical-align: middle;
+}
+
+.lesson-share {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.lesson-share-bottom {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+.share-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.share-actions {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+/* Brand glyphs come from Quarto's bundled Bootstrap Icons font. */
+.lesson-share .share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--surface-raised);
+}
+.share-icon .bi {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.share-icon .bi::before {
+  display: block;
+}
+.lesson-share .share-icon[data-network="facebook"] {
+  color: #0866ff;
+}
+.lesson-share .share-icon[data-network="linkedin"] {
+  color: #0a66c2;
+}
+.lesson-share .share-icon[data-network="whatsapp"] {
+  color: #128c7e;
+}
+.lesson-share .share-icon[data-network="x"] {
+  color: var(--text-primary);
+}
+.lesson-share .share-icon:hover {
+  border-color: currentColor;
+  background: var(--surface);
+}
+.share-status {
+  font-size: 0.875rem;
+  color: var(--success);
+}
+.share-status:empty {
+  display: none;
+}
+.share-fallback {
+  width: 100%;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.share-fallback input {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  background: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  font: inherit;
+}
+.lesson-share [hidden] {
+  display: none !important;
+}
+@media print {
+  .lesson-share {
+    display: none;
+  }
+}

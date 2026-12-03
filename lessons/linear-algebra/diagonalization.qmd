@@ -1,0 +1,168 @@
+---
+title: "Matrix Diagonalization"
+subtitle: "A change of coordinates that turns a transformation into independent scalings"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 4 of 4</span></nav>
+```
+
+
+::: {.lesson-intro}
+A matrix may mix the coordinates you started with. In an eigenvector basis, the same transformation can become much simpler. Discover when that change of coordinates exists, and use it to compute repeated transformations.
+:::
+
+[Prerequisite: eigenvalues and eigenvectors](eigenvalues.qmd)
+
+Imagine applying the same transformation fifty times. Multiplying fifty matrices is possible, but it hides the pattern. If we describe vectors using directions that the transformation only scales, each repeated application becomes an ordinary scalar multiplication.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to construct an eigenvector matrix $P$, explain $A=PDP^{-1}$ geometrically, decide whether a $2\times2$ real matrix is diagonalizable over $\mathbb R$, and calculate $A^n\mathbf x$ using eigenbasis coordinates.
+
+You will need matrix multiplication, inverse matrices, and the definition $A\mathbf v=\lambda\mathbf v$.
+
+## 1. A better coordinate system
+
+Suppose $\mathbf v_1$ and $\mathbf v_2$ are linearly independent eigenvectors of $A$. Any vector in the plane can be written uniquely as
+
+$$\mathbf x=z_1\mathbf v_1+z_2\mathbf v_2=P\mathbf z,
+\qquad P=\begin{bmatrix}|&|\\\mathbf v_1&\mathbf v_2\\|&|\end{bmatrix}.$$
+
+Here $\mathbf x$ contains coordinates in the original basis, while $\mathbf z=P^{-1}\mathbf x$ contains coordinates in the eigenvector basis. Independence makes $P$ invertible: two parallel columns cannot define coordinates for the whole plane.
+
+Applying $A$ gives
+
+$$A\mathbf x=z_1A\mathbf v_1+z_2A\mathbf v_2
+=\lambda_1z_1\mathbf v_1+\lambda_2z_2\mathbf v_2.$$
+
+The two eigenbasis coordinates scale independently. This is what a diagonal matrix does.
+
+::: {.definition}
+**Diagonalization.** A square matrix $A$ is diagonalizable over a field if there is an invertible matrix $P$ and a diagonal matrix $D$ over that field such that
+$$\boxed{A=PDP^{-1}}.$$
+The columns of $P$ are an eigenvector basis, with matching eigenvalues on the diagonal of $D$.
+:::
+
+## 2. Derive the factorization
+
+Place the eigenvector equations side by side:
+
+$$AP=\begin{bmatrix}|&|\\A\mathbf v_1&A\mathbf v_2\\|&|\end{bmatrix}
+=\begin{bmatrix}|&|\\\lambda_1\mathbf v_1&\lambda_2\mathbf v_2\\|&|\end{bmatrix}
+=P\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}=PD.$$
+
+Multiply on the right by $P^{-1}$ to obtain $A=PDP^{-1}$, or on the left by $P^{-1}$ to obtain $P^{-1}AP=D$.
+
+Read the product **from right to left**:
+
+1. $P^{-1}$ converts to eigenbasis coordinates.
+2. $D$ scales each eigenbasis coordinate.
+3. $P$ converts back to the original coordinates.
+
+::: {.example}
+**Worked example.** Take
+$$A=\begin{bmatrix}2&1\\1&2\end{bmatrix},\quad
+P=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\quad
+D=\begin{bmatrix}3&0\\0&1\end{bmatrix}.$$
+Since $\det P=-2$, the inverse exists:
+$$P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}.$$
+For $\mathbf x=(2,0)^T$, the eigenbasis coordinates are $P^{-1}\mathbf x=(1,1)^T$. Scaling gives $(3,1)^T$, and converting back gives $P(3,1)^T=(4,2)^T$. Direct multiplication also gives $A(2,0)^T=(4,2)^T$.
+:::
+
+::: {.common-mistake}
+**Keep the order consistent.** If you swap the columns of $P$, swap the corresponding diagonal entries of $D$. Eigenvectors can be scaled by any nonzero factor, so a correct diagonalization is not unique. The experiment normalizes its eigenvectors, which may make its $P$ look different from this worked example.
+:::
+
+## 3. When does diagonalization fail?
+
+::: {.theorem}
+**Eigenbasis criterion.** An $n\times n$ matrix is diagonalizable if and only if it has $n$ linearly independent eigenvectors over the chosen field. In particular, a real $2\times2$ matrix with two distinct real eigenvalues is diagonalizable over $\mathbb R$.
+:::
+
+Why do distinct eigenvalues help? If two eigenvectors for distinct eigenvalues were dependent, we could write $\mathbf v_2=c\mathbf v_1$ with $c\ne0$. Then $A\mathbf v_2=c\lambda_1\mathbf v_1=\lambda_2 c\mathbf v_1$, forcing $\lambda_1=\lambda_2$, a contradiction. In two dimensions, those two independent vectors form a basis.
+
+For a repeated eigenvalue, count eigenvectors. The identity has eigenvalue $1$ twice and every nonzero vector is an eigenvector. But
+
+$$J=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+(J-I)\mathbf v=\begin{bmatrix}v_2\\0\end{bmatrix}=\mathbf0$$
+
+forces $v_2=0$. Its eigenspace has dimension one. There is no invertible eigenvector matrix, and $J$ is **defective**.
+
+A quarter-turn has distinct eigenvalues $\pm i$. It is not diagonalizable over $\mathbb R$, because there are no real eigenvectors. It **is** diagonalizable over $\mathbb C$. Always specify the field.
+
+
+::: {.prediction}
+**Predict first.** The identity and a defective shear both have the repeated eigenvalue 1. Will their diagonalizations behave the same?
+
+<details><summary>Reveal explanation</summary><p>No. The identity already is diagonal and has two independent eigenvectors. The defective shear has only one eigendirection. A repeated root does not decide diagonalizability; the dimension of its eigenspace does.</p></details>
+:::
+
+```{=html}
+<div id="diagonalize"></div>
+```
+
+**Investigate.** Compare Symmetric, Repeated scalar, and Defective shear. Which matrices produce two basis vectors? Select Rotation and explain why the answer depends on allowing complex coordinates. The experiment displays real diagonalizations only.
+
+::: {.important}
+**Independence versus numerical conditioning.** Nearly parallel eigenvectors can form a mathematically valid basis that is numerically sensitive. The experiment withholds inversion when the determinant of its normalized eigenbasis is below $10^{-10}$ in magnitude. This warning is not a proof that the matrix is defective.
+:::
+
+## 4. Powers without repeated matrix multiplication
+
+Insert the factorization twice:
+
+$$A^2=(PDP^{-1})(PDP^{-1})=PD(P^{-1}P)DP^{-1}=PD^2P^{-1}.$$
+
+The middle factors cancel. Repeating this argument gives, for integers $n\geq0$,
+
+$$\boxed{A^n=PD^nP^{-1}},\qquad
+D^n=\begin{bmatrix}\lambda_1^n&0\\0&\lambda_2^n\end{bmatrix}.$$
+
+For $n=0$, $D^0=I$, including when a diagonal entry is zero. Negative powers require $A$ to be invertible.
+
+If $\mathbf x=z_1\mathbf v_1+z_2\mathbf v_2$, then
+
+$$A^n\mathbf x=\lambda_1^n z_1\mathbf v_1+\lambda_2^n z_2\mathbf v_2.$$
+
+Each eigenvalue controls its own component: magnitudes less than one decay, magnitudes greater than one grow, and negative eigenvalues alternate signs. An eigenvalue of zero removes that component after the first application.
+
+```{=html}
+<div id="matrix-powers"></div>
+```
+
+The experiment constructs $P$ from a rotation, so its eigenvectors are orthonormal and $P^{-1}=P^T$. It explores real symmetric matrices; a general diagonalizable matrix need not have perpendicular eigenvectors.
+
+**Investigate.** Choose Decay, then move $n$ from $0$ to $8$. Try Sign reversal and compare odd and even $n$. Rotate the eigenbasis while holding the eigenvalues fixed: the scaling factors stay the same, but the invariant directions change.
+
+::: {.common-mistake}
+**Discrete and continuous time differ.** Here we study $\mathbf x_{n+1}=A\mathbf x_n$, so magnitudes $|\lambda|$ determine decay or growth. In the previous lesson's differential equation $\dot{\mathbf x}=A\mathbf x$, the real parts of eigenvalues determine exponential decay or growth. For example, $\lambda=-2$ grows in magnitude under iteration but decays in the differential equation.
+:::
+
+## 5. Practice
+
+For Exercise 1, use $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. For Exercise 3, use $A=\begin{bmatrix}1.5&0.5\\0.5&1.5\end{bmatrix}$ and $\mathbf x=(1,1)^T$.
+
+```{=html}
+<div id="diagonalization-exercises"></div>
+<noscript>The experiments and answer checking require JavaScript. The theory and worked example remain readable without it.</noscript>
+<script type="module" src="../../assets/js/lessons/diagonalization.js"></script>
+```
+
+## Chapter summary
+
+Diagonalization expresses a transformation in an eigenvector basis. Build $P$ from independent eigenvectors and $D$ from the corresponding eigenvalues, then use $A=PDP^{-1}$. Distinct real roots guarantee a real eigenbasis in two dimensions; repeated roots require checking its dimension. Matrix powers simplify to independent powers of the eigenvalues. The field, basis ordering, and numerical conditioning all matter.
+
+
+```{=html}
+<section class="reflection" aria-labelledby="diagonalization-reflection-title">
+<h3 id="diagonalization-reflection-title">Explain it in your own words</h3>
+<p>If you swap the two eigenvector columns of P, what must change in D, and why?</p>
+<label for="diagonalization-reasoning">Your reasoning (optional)</label>
+<textarea id="diagonalization-reasoning" rows="3" aria-describedby="diagonalization-reflection-note"></textarea>
+<p class="reflection-note" id="diagonalization-reflection-note">This is a self-check. Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>Swap the diagonal entries of D as well. Each column of P must be multiplied by its own eigenvalue in AP = PD. Keeping those pairs together gives a different but equally valid representation of the same transformation.</p></details>
+</section>
+```
+
+[Revisit eigenvalues and eigenvectors](eigenvalues.qmd) · [All linear algebra lessons](index.qmd)
