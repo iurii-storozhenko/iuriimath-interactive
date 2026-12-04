@@ -39,17 +39,41 @@ toc: false
   <section aria-labelledby="subjects-title">
     <div class="section-heading"><h2 id="subjects-title">Explore by subject</h2><p>Six connected lessons, from the fundamentals onward.</p></div>
     <div class="cards">
-      <article class="subject available"><div class="illustration" aria-hidden="true">Av = λv</div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 6 lessons</a></article>
+      <article class="subject available"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$A\mathbf v=\lambda\mathbf v$
+
+```{=html}
+      </div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 6 lessons</a></article>
       <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
 ```
 
-$\displaystyle\int f(x)\,\mathrm{d}x$
+$\int f(x)\,\mathrm{d}x$
 
 ```{=html}
       </div><h3>Calculus</h3><p>Change, accumulation, and the power of local approximations.</p><span class="status">Coming soon</span></article>
-      <article class="subject"><div class="illustration" aria-hidden="true">ẋ = Ax</div><h3>Differential equations</h3><p>Patterns and trajectories in systems that evolve over time.</p><span class="status">Coming soon</span></article>
-      <article class="subject"><div class="illustration" aria-hidden="true">P(X ≤ x)</div><h3>Probability</h3><p>Randomness, distributions, and long-run behavior.</p><span class="status">Coming soon</span></article>
-      <article class="subject"><div class="illustration" aria-hidden="true">mẍ + kx = 0</div><h3>Mechanics</h3><p>Motion, oscillations, and the mathematics of physical systems.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\dot{\mathbf x}=A\mathbf x$
+
+```{=html}
+      </div><h3>Differential equations</h3><p>Patterns and trajectories in systems that evolve over time.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$P(X\le x)$
+
+```{=html}
+      </div><h3>Probability</h3><p>Randomness, distributions, and long-run behavior.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$m\ddot{x}+kx=0$
+
+```{=html}
+      </div><h3>Mechanics</h3><p>Motion, oscillations, and the mathematics of physical systems.</p><span class="status">Coming soon</span></article>
       <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
 ```
 
