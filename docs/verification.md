@@ -1,6 +1,13 @@
 # Verification record
 
-Current refinement verified on 2026-12-03 with Node 22.21.1 and Quarto 1.8.27.
+Original refinement verified on 2026-12-03 with Node 22.21.1 and Quarto 1.8.27.
+
+## Current site inventory
+
+The site has **8 lessons**, **16 interactive experiments**, and **26 exercises**.
+All eight lessons appear in the navbar, both catalogs, and homepage feature
+rotation. The built site has 16 pages. Earlier sections below record historical
+validation results at the time of each change; their counts are historical.
 
 ## Repeatable checks
 
@@ -67,3 +74,104 @@ The homepage chooses from the six published lessons on each load and restored ba
 All six diagrams now share an SVG renderer and explicit numerical examples. Matrix dimensions highlights entry (2,3)=6; operations illustrates the actual product [[4,4],[10,8]] and its row-column calculation; determinant polygons have an exact 2:1 area ratio; inverse panels use the same coordinate scale; eigenvector arrows show a 3:1 length ratio; diagonalization satisfies AP=PD for an invertible eigenbasis. The no-JavaScript SVG fallback matches the eigenvalues example.
 
 All six actual SVG drawings were rasterized with resvg and visually inspected at 400px and 248px widths in both project palettes, including the site's text-halo styling. Labels, brackets, arrowheads, and spacing were reviewed. This verifies the isolated artwork, not a full mobile browser screenshot. Three new mathematical/geometry checks bring the suite to 62 passing tests. Full build and fourteen-page site audit pass. The renderer was installed only under /tmp; no site dependency was added.
+
+## Orthogonal projections lesson — December 4, 2026
+
+Added exactly one lesson, Lesson 7: Orthogonal projections and closest points.
+It fills the gap between matrix transformations/eigenbases and distance
+minimization. The lesson derives the closest-point formula, proves uniqueness
+by an orthogonal squared-distance decomposition, explains the projection
+matrix, works two exact examples, and includes one live graph, three checked
+exercises, and an affine-track transfer question. All seven lessons are linked
+from both catalogs and the navbar; sequence counts and the previous lesson's
+next link are updated. The homepage rotation and complete catalog both include all seven lessons.
+
+Baseline: `npm test` passed all 62 existing tests. Read all six existing lesson
+sources and reviewed their explanations, worked examples, exercise wiring, and
+shared navigation/controls against the existing mathematical and DOM tests.
+No additional mathematical defect was confirmed in those sources. Updated
+lesson counts and the generated-site menu expectation for the new destination.
+This is a source and automated regression review, not a full visual browser
+audit of every lesson.
+
+New independent checks cover exact horizontal/vertical/diagonal projections,
+negative projection coefficients, points already on the line, perpendicular
+and zero inputs, reversal and direction scales of 10⁻²⁰⁰ and 10²⁰⁰. They verify
+perpendicular residuals, squared distances, symmetry, idempotence, zero
+determinant, agreement with matrix multiplication, and comparison with other
+candidate points on the line. Invalid/nonfinite input, zero direction, and
+unsupported overflow are rejected. DOM tests exercise preset changes, all
+slider endpoints and midpoints, plotted default coordinates, accessible graph
+descriptions, reset, incomplete/invalid/incorrect/correct practice answers,
+hints, solution reveal, and stale-feedback clearing.
+
+Validation: all 66 tests pass. `PATH="/private/tmp/bin:$PATH" npm run build`
+uses the existing Quarto 1.8.27 installation and renders 15 pages.
+`npm run check:site` passes for all 15 pages, including local resources and
+nine navbar destinations. There are no lint/type-check scripts in this project.
+The browser control host was unavailable in this session, so no 375px/768px/
+1440px visual inspection or real-browser end-to-end validation is claimed.
+MathJax rendering still depends on its configured CDN. No deployment performed.
+
+### Seven-lesson homepage update
+
+Updated the homepage and About page to say seven lessons. Added projections to
+the rotating homepage feature with a matching illustration of v = (2, 0), its
+projection p = (1, 1), and the perpendicular residual. Feature selection tests
+now cover all seven lessons. Historical test and review records above retain
+the counts actually verified at those earlier stages.
+
+
+## Least squares lesson — December 4, 2026
+
+Added exactly one further lesson, Lesson 8: Least squares and fitting a line.
+It extends the projection lesson to an inconsistent, overdetermined system.
+The fixed design uses three sample positions −1, 0, 1 with equally weighted
+readings. The content defines residuals and units, derives the normal equations,
+proves the unique minimum by squared-distance decomposition, works two exact
+examples, and distinguishes perpendicular error in data space from vertical
+residuals on the measurement graph. One live experiment, three checked exercises,
+and a sensor-offset transfer question reuse the existing interaction components.
+
+Updated all current lesson totals, sequence indicators, catalogs, navigation,
+the homepage feature rotation, and its matching diagram. Historical verification
+sections above retain the counts actually present during those earlier reviews.
+The seven prior lessons' source explanations and answer conventions were reviewed
+with the existing regression suite; no additional mathematical defect was
+confirmed. This does not constitute a complete real-browser audit of all pages.
+
+Baseline: all 66 existing tests and the 15-page generated-site audit passed.
+Final: `npm test` passes all 71 tests. Independent checks cover all 15,625 valid
+slider datasets using the residual direction (1, −2, 1), squared error
+(y₋ − 2y₀ + y₊)²/6, and the increase 2δm² + 3δb² for competing lines.
+Checks include exact lines, constant/zero/symmetric measurements, an isolated
+high reading, negative/tiny/large scales, constant offsets, and invalid/nonfinite
+or overflowing inputs. Graph coordinates, preset/reset state, accessible graph
+descriptions, prediction tables, dynamic equations, stale-equation clearing,
+practice validation, solution/hint reveal, and homepage geometry are checked.
+All fitted sample points stay within ±4, safely inside the fixed graph range ±5.
+
+`PATH="/private/tmp/bin:$PATH" npm run build` succeeds using Quarto 1.8.27,
+rendering 16 pages. `npm run check:site` passes with ten navbar destinations.
+`git diff --check` passes. The repository has no lint or type-check scripts.
+The native Chrome review confirmed the page title, Lesson 8 of 8, rendered
+MathJax equations, graph description, predictions, residuals, exercises, and
+sharing controls. The desktop title area was visually inspected. Dedicated
+browser automation reported an unavailable browser host; a native interaction
+attempt timed out and the user changed the browser during subsequent review.
+No full interactive browser check or exact 375px/768px/1440px viewport review is
+claimed. MathJax retains its configured CDN dependency. No deployment performed.
+
+
+## Scalable lesson discovery — December 4, 2026
+
+Replaced individual lesson entries in the global dropdown with catalog and
+subject links. Catalogs now have keyword search, a subject filter, result
+counts, empty states, and 12-result pagination. The current subject stays
+highlighted while visiting its lessons without falsely marking the subject
+landing page as the current page. Regression tests use 1,000 lesson cards to
+verify first/last pages, filtering, no-result recovery, preserved links, and
+idempotent initialization. The generated-site audit now validates subject/catalog
+menu destinations rather than requiring one menu entry per lesson. This is a
+client-side catalog enhancement; all authored cards are still delivered in the
+page, so it does not claim server-side pagination or indexed search at scale.

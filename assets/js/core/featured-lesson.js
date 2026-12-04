@@ -102,6 +102,38 @@ export const featuredLessons = [
       "Compute powers by scaling each eigenvector direction.",
     ],
   },
+  {
+    id: "projections",
+    title: "Orthogonal projections and closest points",
+    cta: "Explore projections",
+    description:
+      "Find the nearest point on a line. Separate a vector into its projection and perpendicular error, then build the matrix that performs the projection.",
+    experiments: 1,
+    exercises: 3,
+    level: "Undergraduate",
+    formula: String.raw`P=\frac{\mathbf u\mathbf u^T}{\mathbf u^T\mathbf u}`,
+    points: [
+      "Find the closest point by dropping a perpendicular.",
+      "See why reversing the direction leaves the projection unchanged.",
+      "Connect projection matrices to eigenvalues 1 and 0.",
+    ],
+  },
+  {
+    id: "least-squares",
+    title: "Least squares and fitting a line",
+    cta: "Explore least squares",
+    description:
+      "Fit a line to three measurements that may disagree. Minimize squared residuals and connect the best fit to an orthogonal projection in data space.",
+    experiments: 1,
+    exercises: 3,
+    level: "Undergraduate",
+    formula: String.raw`A^TA\boldsymbol\beta=A^T\mathbf y`,
+    points: [
+      "Compare observations with their predicted values.",
+      "Find the slope and intercept that minimize squared error.",
+      "Explain why a residual vector is perpendicular to the column space.",
+    ],
+  },
 ].map((lesson) => ({
   ...lesson,
   caption: heroIllustrations[lesson.id].caption,

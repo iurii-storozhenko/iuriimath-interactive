@@ -4,7 +4,7 @@ subtitle: "A change of coordinates that turns a transformation into independent 
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 6 of 6</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 6 of 8</span></nav>
 ```
 
 
@@ -164,5 +164,7 @@ Diagonalization expresses a transformation in an eigenvector basis. Build $P$ fr
 <details><summary>Compare with a worked explanation</summary><p>Swap the diagonal entries of D as well. Each column of P must be multiplied by its own eigenvalue in AP = PD. Keeping those pairs together gives a different but equally valid representation of the same transformation.</p></details>
 </section>
 ```
+
+[Next: Orthogonal projections and closest points](projections.qmd){.button .primary}
 
 [Revisit eigenvalues and eigenvectors](eigenvalues.qmd) · [All linear algebra lessons](index.qmd)

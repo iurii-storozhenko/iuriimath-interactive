@@ -1,3 +1,4 @@
+import { initCatalog } from "./catalog.js";
 import { initLessonSharing } from "./sharing.js";
 import { initSearchMath } from "./search-math.js";
 import { initResponsiveLayout } from "./responsive.js";
@@ -67,7 +68,11 @@ export function enhanceNavigation(doc = document) {
           const current =
             target.origin === location.origin &&
             normalize(target.pathname) === normalize(location.pathname);
-          link.classList.toggle("active", current);
+          const subject = /\/lessons\/[^/]+\/(?:index\.html)?$/.test(target.pathname);
+          const inSubject = subject && target.origin === location.origin &&
+            location.pathname.startsWith(target.pathname.replace(/index\.html$/, ""));
+          link.classList.toggle("active", current || inSubject);
+          if (inSubject) active = true;
           if (current) {
             link.setAttribute("aria-current", "page");
             active = true;
@@ -97,4 +102,5 @@ if (typeof document !== "undefined") {
   initSearchMath();
   initResponsiveLayout();
   initFeaturedLesson();
+  initCatalog();
 }

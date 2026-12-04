@@ -1,4 +1,14 @@
 const guides = {
+  "least-squares-lab": [
+    "Choose Exact line, then Symmetric data. Move only the middle measurement.",
+    "An exact line has zero squared error. Moving the middle reading shifts the intercept but leaves the slope unchanged for these symmetric sample positions.",
+    "The best fit minimizes squared vertical residuals. In three-dimensional data space, the residual vector is perpendicular to both design-matrix columns.",
+  ],
+  "projection-lab": [
+    "Choose Horizontal line, Vertical line, then Perpendicular point. Reverse the direction and compare the closest point.",
+    "The projection keeps the component along the line. Perpendicular inputs project to the origin; reversing the direction leaves the line unchanged.",
+    "The error is perpendicular to the line, which makes its length the smallest possible distance.",
+  ],
   "determinant-area": [
     "Choose Identity, then Stretch, then Reflection, then Singular. Read the determinant after each click.",
     "The area changes from 1 to 2 to 1 to 0. Reflection has determinant −1 even though its ordinary area is 1.",

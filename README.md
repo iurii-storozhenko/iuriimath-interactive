@@ -2,7 +2,7 @@
 
 **Explore Mathematics. Discover Patterns. Understand Why.**
 
-An open-source, client-side mathematics textbook built with Quarto. Six connected lessons cover matrix dimensions, operations, determinants, inverses and linear systems, eigenvalues, and diagonalization through fourteen live experiments and twenty exercises with hints, solutions, and numerical feedback.
+An open-source, client-side mathematics textbook built with Quarto. Eight connected lessons cover matrix dimensions, operations, determinants, inverses and linear systems, eigenvalues, diagonalization, orthogonal projections, and least squares through sixteen live experiments and twenty-six exercises with hints, solutions, and numerical feedback.
 
 ## Develop locally
 
@@ -27,10 +27,11 @@ Open the HTTP URL printed by Quarto; JavaScript modules require HTTP rather than
 - Matrix diagonalization, eigenbasis reconstruction, and discrete matrix powers.
 - Matrix dimensions, entry indexing, transposition, and rectangular matrix arithmetic.
 - Predict/reveal prompts, guided observations, and optional written reflections in every lesson.
-- An accessible Lessons dropdown, shared native selects, and keyboard-friendly matrix inspection.
+- A compact subject-based Lessons dropdown, searchable catalogs with subject filters and pagination, and keyboard-friendly matrix inspection.
 - Lesson sharing via Facebook, LinkedIn, WhatsApp, X, Copy link, Email, and the native share menu on supported devices.
 - Determinants as signed area factors, inverse recovery, and line-intersection systems.
-- Twenty checked exercises; responsive layout and Quarto light/dark themes.
+- Twenty-six checked exercises; responsive layout and Quarto light/dark themes.
+- Least-squares line fitting with vertical residuals and a connection to projections.
 - Scaled numerical solver tested on complex, repeated, defective, singular, tiny, and large matrices.
 
 ## Add a lesson

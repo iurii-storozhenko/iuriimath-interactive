@@ -1,0 +1,137 @@
+---
+title: "Least Squares and Fitting a Line"
+subtitle: "Turn inconsistent measurements into a best fit using perpendicular error in data space"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 8 of 8</span></nav>
+```
+
+::: {.lesson-intro}
+Three sensors report heights 1, 0, and 2 at positions −1, 0, and 1. No straight line passes through all three readings. Which line should summarize the trend? We need a precise meaning of “best” before we calculate.
+:::
+
+**Prerequisites:** [matrix operations](matrix-operations.qmd) and [orthogonal projections](projections.qmd). We work with real numbers, equally weighted readings, and fixed positions $x=-1,0,1$. Coordinates are dimensionless; in an application, $m$ has units of height per position, $b$ and residuals have height units, and squared error has squared height units.
+
+## Learning objectives
+
+Define residuals, find the least-squares line through three measurements, and explain how fitting is a projection onto a column space. Distinguish vertical errors in the measurement graph from perpendicular errors in data space.
+
+## 1. Choose what to minimize
+
+Write a candidate line as $\widehat y=mx+b$, where $m$ is its slope, $b$ its intercept, and $\widehat y$ a predicted reading. For an observed reading $y_i$ at position $x_i$, its **residual** is
+
+$$r_i=y_i-(mx_i+b).$$
+
+The residual measures a vertical gap at the same $x_i$. It can be positive or negative. Adding the residuals would let opposite signs cancel. **Least squares** instead minimizes the sum of their squares:
+
+$$S(m,b)=\sum_{i=1}^3 r_i^2.$$
+
+Squaring makes each contribution nonnegative and penalizes large errors strongly. This is one choice of fitting criterion; minimizing absolute errors or perpendicular distances to the drawn line is a different problem.
+
+::: {.prediction}
+**Predict first.** Must the best-fit line pass through the middle sensor reading?
+
+<details><summary>Reveal explanation</summary><p>No. For readings (1, 0, 2), the best line predicts 1 at x = 0. Missing the middle reading can reduce the combined squared error across all three readings.</p></details>
+:::
+
+```{=html}
+<div id="least-squares-lab"></div>
+```
+
+**Explore:** choose Exact line, then Symmetric data. Notice when all dashed error segments vanish and when they do not. Move only the middle reading: the intercept changes while the slope stays fixed. Why? Each reading slider ranges from −3 to 3 in steps of 0.25. The graph has equal scales, fixed range ±5, and clips the extended line at the plot boundary; every measured point and fitted point at the three sample positions stays visible. The table shows every prediction and residual, including zero-length segments.
+
+## 2. Write fitting as a matrix problem
+
+Let $y_-,y_0,y_+$ be the readings at $x=-1,0,1$. The prediction equations would be
+
+$$\begin{bmatrix}-1&1\\0&1\\1&1\end{bmatrix}
+\begin{bmatrix}m\\b\end{bmatrix}
+=\begin{bmatrix}y_-\\y_0\\y_+\end{bmatrix}.$$
+
+Denote this by $A\boldsymbol\beta=\mathbf y$, where $A$ is the $3\times2$ **design matrix** and $\boldsymbol\beta=(m,b)^T$. Three equations may not have an exact solution for two unknowns. We instead minimize $\|\mathbf y-A\boldsymbol\beta\|^2$.
+
+The possible prediction vectors form the **column space** of $A$: all combinations of $\mathbf c_1=(-1,0,1)^T$ and $\mathbf c_2=(1,1,1)^T$. These independent columns span a plane through the origin in $\mathbb R^3$, the space of three-reading lists. The closest prediction to $\mathbf y$ is its orthogonal projection onto that plane.
+
+**Two spaces, two meanings of perpendicular:** the three residuals form one vector in $\mathbb R^3$. It is perpendicular to the prediction plane there. The segments on the two-dimensional measurement graph are vertical; they generally are not perpendicular to the plotted fitted line.
+
+## 3. Derive the best-fit coefficients
+
+At the closest prediction, the residual vector $\mathbf r=\mathbf y-A\boldsymbol\beta$ is perpendicular to each column:
+
+$$A^T(\mathbf y-A\boldsymbol\beta)=\mathbf0,
+\qquad\boxed{A^TA\boldsymbol\beta=A^T\mathbf y}.$$
+
+These are the **normal equations**; “normal” means perpendicular. Here the columns are already perpendicular, since $(-1)(1)+0(1)+1(1)=0$. Their squared lengths are 2 and 3. Therefore
+
+$$A^TA=\begin{bmatrix}2&0\\0&3\end{bmatrix},\qquad
+A^T\mathbf y=\begin{bmatrix}y_+-y_-\\y_-+y_0+y_+\end{bmatrix},$$
+
+so
+
+$$\boxed{m=\frac{y_+-y_-}{2},\qquad b=\frac{y_-+y_0+y_+}{3}.}$$
+
+These convenient formulas depend on our three fixed, symmetric positions. For different positions, form the appropriate design matrix. Do not use the endpoint formula indiscriminately.
+
+**Why a unique minimum?** Let $\widehat{\boldsymbol\beta}$ be the solution above and perturb its slope and intercept by $\delta_m,\delta_b$. Orthogonality removes the cross term:
+
+$$\begin{aligned}
+\|\mathbf y-A(\widehat{\boldsymbol\beta}+\boldsymbol\delta)\|^2
+&=\|\mathbf r-A\boldsymbol\delta\|^2\\
+&=\|\mathbf r\|^2+\|A\boldsymbol\delta\|^2\\
+&=S_{\min}+2\delta_m^2+3\delta_b^2.
+\end{aligned}$$
+
+The extra terms are nonnegative and vanish only for $\delta_m=\delta_b=0$. This proves uniqueness without calculus. It also explains why changing the middle reading affects only $b$: the slope formula uses the endpoints, while $b$ averages all three readings.
+
+For general data, distinct $x$-positions ensure the two columns of the line-fitting design matrix are independent. If all positions are equal, a unique slope and intercept cannot be recovered. Numerical fitting usually uses QR or SVD rather than explicitly inverting $A^TA$; this lesson uses an orthogonal fixed design to expose the mathematics without an unstable inverse calculation.
+
+## 4. Two worked examples
+
+### Readings (1, 0, 2): compromise across all three
+
+1. Compute $m=(2-1)/2=1/2$ and $b=(1+0+2)/3=1$ using the derived equations.
+2. Substitute each position to predict $(1/2,1,3/2)^T$.
+3. Subtract predictions from observations to obtain $\mathbf r=(1/2,-1,1/2)^T$.
+4. Check perpendicularity: $\mathbf c_1\cdot\mathbf r=-1/2+1/2=0$ and $\mathbf c_2\cdot\mathbf r=1/2-1+1/2=0$.
+5. Add squared residuals: $S_{\min}=1/4+1+1/4=3/2$. The line misses the middle point but minimizes the total error.
+
+### Readings (0, 1, 3): a fractional intercept
+
+1. The slope is $(3-0)/2=3/2$, and the intercept is $(0+1+3)/3=4/3$.
+2. Predictions are $(-1/6,4/3,17/6)^T$, obtained by substituting $x=-1,0,1$.
+3. Residuals are $(1/6,-1/3,1/6)^T$. Their sum is zero and their dot product with $(-1,0,1)^T$ is zero, checking both normal equations.
+4. Thus $S_{\min}=1/36+1/9+1/36=1/6\approx0.166667$.
+
+The fractions are exact; graph and table decimals are rounded. A zero residual sum alone does not mean a perfect fit. A perfect fit requires every residual to vanish, equivalently $S=0$.
+
+::: {.common-mistake}
+**A small fitting error does not prove a cause.** Least squares describes agreement with a line at observed positions. It does not establish a causal relationship or justify extrapolating far outside the observed range. An outlying reading can shift the line substantially because errors are squared.
+:::
+
+## 5. Practice
+
+Compute a residual, fit a new dataset, then compare two candidate lines. Numerical answer fields accept decimals rather than fractions; use at least six decimal places for repeating values. Hints and solutions remain hidden until requested.
+
+```{=html}
+<div id="least-squares-exercises"></div>
+<noscript>Enable JavaScript for the live fit and checked exercises. The derivation and worked examples remain readable.</noscript>
+<script type="module" src="../../assets/js/lessons/least-squares.js"></script>
+```
+
+## Chapter summary
+
+Least squares minimizes a sum of squared residuals. Line fitting becomes a projection of a measurement vector onto a design matrix's column space. The residual is perpendicular to every column, yielding the normal equations. For positions −1, 0, and 1, the slope is half the endpoint difference and the intercept is the mean reading.
+
+```{=html}
+<section class="reflection" aria-labelledby="least-squares-reflection-title">
+<h3 id="least-squares-reflection-title">Transfer: change the sensor's zero point</h3>
+<p>If you add 2 to every reading, what changes in the best-fit slope, intercept, residuals, and squared-error sum? Explain before trying it.</p>
+<label for="least-squares-reasoning">Your reasoning (optional)</label>
+<textarea id="least-squares-reasoning" rows="3" aria-describedby="least-squares-reflection-note"></textarea>
+<p class="reflection-note" id="least-squares-reflection-note">Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>The slope is unchanged because the endpoint difference is unchanged. The intercept increases by 2 because the mean increases by 2. Every prediction increases by 2, so each residual and the squared-error sum stay the same. This applies to a constant shift of any size, beyond the slider range as well.</p></details>
+</section>
+```
+
+[Previous: Orthogonal projections and closest points](projections.qmd) · [All linear algebra lessons](index.qmd)

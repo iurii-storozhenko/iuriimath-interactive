@@ -86,7 +86,7 @@ test("determinant picture has twice the geometric area and eigenvector arrows ha
   );
 });
 
-test("all six hero drawings keep labels and vector tips inside the shared canvas", () => {
+test("all eight hero drawings keep labels and vector tips inside the shared canvas", () => {
   for (const id of Object.keys(heroIllustrations)) {
     const source = renderHeroIllustration(id),
       doc = documentFor(id);

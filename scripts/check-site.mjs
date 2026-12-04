@@ -28,8 +28,10 @@ for (const file of pages) {
   if (document.querySelectorAll("main h1").length !== 1)
     issues.push(`${relative(root, file)} needs one main heading`);
   const menu = document.querySelector(".navbar .dropdown-menu");
-  if (!menu || menu.querySelectorAll("a").length !== 8)
-    issues.push(`${relative(root, file)} has an incomplete lesson menu`);
+  const menuLinks = [...(menu?.querySelectorAll("a") || [])];
+  if (!menuLinks.some(link => link.textContent.trim() === "Browse all lessons") ||
+      menuLinks.some(link => !/(?:\/|index\.html)$/.test(link.getAttribute("href") || "")))
+    issues.push(`${relative(root, file)} needs a catalog/subject menu without individual lesson links`);
   for (const node of document.querySelectorAll("[href],[src]")) {
     const value = node.getAttribute("href") ?? node.getAttribute("src");
     if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) continue;

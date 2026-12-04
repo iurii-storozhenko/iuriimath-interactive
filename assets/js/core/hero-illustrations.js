@@ -240,7 +240,42 @@ function diagonalization() {
     text(248, 288, "D =", 18)
   );
 }
+function projections() {
+  // Same scale on both axes: v=(2,0), p=(1,1), residual=(1,-1).
+  const origin = [100, 220], unit = 70;
+  return heading("Find the closest point on a line") +
+    axes(origin, unit, [3.2, 2.1]) +
+    `<path d="M65,255L233,87" fill="none" stroke="${muted}" stroke-width="2"/>` +
+    vector(origin, [2, 0], unit, secondary) +
+    vector(origin, [1, 1], unit, primary) +
+    `<path d="M240,220L170,150" fill="none" stroke="${secondary}" stroke-width="2" stroke-dasharray="5 5"/>` +
+    text(275, 245, "v = (2, 0)", 17, secondary) +
+    text(205, 125, "p = (1, 1)", 17, primary) +
+    text(200, 290, "v − p is perpendicular to the line", 17, muted);
+}
+function leastSquares() {
+  const origin = [200, 220], unit = 65;
+  const pos = (x,y) => [origin[0] + x*unit, origin[1] - y*unit];
+  const readings = [1,0,2];
+  return heading("Fit a line to three measurements") +
+    axes(origin, unit, [2.2, 2.4]) +
+    `<path d="M${pos(-1.8,.1)}L${pos(1.8,1.9)}" fill="none" stroke="${primary}" stroke-width="3"/>` +
+    [-1,0,1].map((x,i) => {
+      const observed = pos(x,readings[i]), fitted = pos(x,.5*x+1);
+      return `<g data-sample="${x},${readings[i]}" data-prediction="${.5*x+1}"><path d="M${observed}L${fitted}" fill="none" stroke="${secondary}" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${observed[0]}" cy="${observed[1]}" r="5" fill="${primary}"/></g>`;
+    }).join("") +
+    text(200, 268, "Best fit: y = x/2 + 1", 20, primary) +
+    text(200, 296, "Dashed segments show vertical errors", 16, muted);
+}
 export const heroIllustrations = {
+  "least-squares": {
+    caption: "For readings (1, 0, 2) at x = −1, 0, 1, the best-fit line is y = x/2 + 1; its squared-error sum is 3/2.",
+    draw: leastSquares,
+  },
+  projections: {
+    caption: "The closest point to (2, 0) on the line y = x is (1, 1); the error is perpendicular to the line.",
+    draw: projections,
+  },
   matrices: {
     caption: "A 2 × 3 matrix: the highlighted entry in row 2, column 3 is 6.",
     draw: matrices,

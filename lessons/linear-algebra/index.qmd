@@ -102,4 +102,36 @@ Change to an eigenvector basis and compute matrix powers through independent sca
 [Explore the lesson](diagonalization.qmd){.button .primary}
 :::
 
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Lesson 7
+:::
+
+## Orthogonal projections and closest points
+
+Find the nearest point on a line, minimize perpendicular error, and build a projection matrix.
+
+::: {.feature-meta}
+[1 experiment]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](projections.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Lesson 8
+:::
+
+## Least squares and fitting a line
+
+Fit inconsistent measurements, minimize squared residuals, and connect line fitting to projections.
+
+::: {.feature-meta}
+[1 experiment]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](least-squares.qmd){.button .primary}
+:::
+
 [Browse all lessons](../index.qmd)

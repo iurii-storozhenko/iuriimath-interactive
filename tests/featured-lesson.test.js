@@ -17,10 +17,10 @@ function memory() {
   };
 }
 
-test("all six published lessons can be selected and the previous lesson is excluded", () => {
-  assert.equal(featuredLessons.length, 6);
+test("all eight published lessons can be selected and the previous lesson is excluded", () => {
+  assert.equal(featuredLessons.length, 8);
   featuredLessons.forEach((lesson, i) =>
-    assert.equal(chooseFeaturedLesson(null, () => i / 6).id, lesson.id),
+    assert.equal(chooseFeaturedLesson(null, () => i / featuredLessons.length).id, lesson.id),
   );
   for (const previous of featuredLessons)
     for (const sample of [0, 0.2, 0.5, 0.8, 0.999999])
@@ -35,7 +35,7 @@ test("each selection keeps the homepage title, counts, formula, CTA, and accessi
     const { document } = setup(html);
     const api = initFeaturedLesson(document, {
       storage: memory(),
-      random: () => i / 6,
+      random: () => i / featuredLessons.length,
     });
     const lesson = featuredLessons[i];
     assert.equal(api.lesson().id, lesson.id);

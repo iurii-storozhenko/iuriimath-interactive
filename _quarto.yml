@@ -24,18 +24,6 @@ website:
           - text: "---"
           - text: Linear algebra
             href: lessons/linear-algebra/index.qmd
-          - text: Matrices and their dimensions
-            href: lessons/linear-algebra/matrices.qmd
-          - text: Matrix operations
-            href: lessons/linear-algebra/matrix-operations.qmd
-          - text: Determinants and area
-            href: lessons/linear-algebra/determinants.qmd
-          - text: Inverse matrices and linear systems
-            href: lessons/linear-algebra/inverse-matrices.qmd
-          - text: Eigenvalues and eigenvectors
-            href: lessons/linear-algebra/eigenvalues.qmd
-          - text: Matrix diagonalization
-            href: lessons/linear-algebra/diagonalization.qmd
       - href: about.qmd
         text: About
       - href: https://iuriimath.com

@@ -1,0 +1,133 @@
+---
+title: "Orthogonal Projections and Closest Points"
+subtitle: "Drop a perpendicular, minimize an error, and recognize a projection matrix"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 7 of 8</span></nav>
+```
+
+::: {.lesson-intro}
+A robot is at $(2,0)$ and must reach a straight track through the origin with direction $(1,1)$. Which point on the track is nearest? Moving to the origin works, but dropping a perpendicular gives a shorter route. That closest point is an **orthogonal projection**.
+:::
+
+**Prerequisites:** [matrix operations](matrix-operations.qmd). The final section connects to [eigenvalues](eigenvalues.qmd). We use real column vectors in the plane and the ordinary Euclidean distance. Both coordinates use the same dimensionless scale; with physical coordinates, both axes must use the same length unit.
+
+## Learning objectives
+
+Find the nearest point on a line through the origin, explain why the error is perpendicular, and build a matrix that performs the projection. Follow intuition → diagram → derivation → worked examples → exploration → practice.
+
+## 1. Split a vector into two parts
+
+Let $\mathbf v=(x,y)^T$ be the point and $\mathbf u=(u_1,u_2)^T\ne\mathbf0$ a direction. The line is
+
+$$L=\operatorname{span}\{\mathbf u\}=\{t\mathbf u:t\in\mathbb R\}.$$
+
+The **dot product** is $\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2$. The **length** is $\|\mathbf a\|=\sqrt{\mathbf a\cdot\mathbf a}$. Two vectors are perpendicular when their dot product is zero; the zero vector also has dot product zero with every vector.
+
+Write $\mathbf v=\mathbf p+\mathbf r$, where $\mathbf p$ lies on the line and $\mathbf r=\mathbf v-\mathbf p$ is perpendicular to it. Think of $\mathbf p$ as the part kept along the track and $\mathbf r$ as the remaining error.
+
+::: {.prediction}
+**Predict first.** If we reverse the direction arrow from $(1,1)$ to $(-1,-1)$, will the nearest point change?
+
+<details><summary>Reveal explanation</summary><p>No. Both arrows describe the same whole line, so the closest point stays the same. A line has no preferred forward direction.</p></details>
+:::
+
+```{=html}
+<div id="projection-lab"></div>
+```
+
+**Try this route:** start with the default robot example; choose Horizontal line and then Vertical line. Compare the blue projection arrow with the teal input arrow. Next choose Perpendicular point: the blue arrow shrinks to the origin. Finally try Zero direction and read why it cannot define a line. Each slider ranges from −3 to 3 in steps of 0.25; the graph uses equal scales on both axes.
+
+## 2. Derive the closest point
+
+Because $\mathbf p$ is on the line, write $\mathbf p=t\mathbf u$. Perpendicular error requires
+
+$$(\mathbf v-t\mathbf u)\cdot\mathbf u=0
+\quad\Longrightarrow\quad
+\mathbf v\cdot\mathbf u-t(\mathbf u\cdot\mathbf u)=0.$$
+
+Since $\mathbf u\ne\mathbf0$, its squared length is positive, so division is valid:
+
+$$\boxed{t=\frac{\mathbf v\cdot\mathbf u}{\mathbf u\cdot\mathbf u},\qquad
+\mathbf p=\frac{\mathbf v\cdot\mathbf u}{\mathbf u\cdot\mathbf u}\mathbf u.}$$
+
+**Why is it the unique minimum?** For any other point $s\mathbf u$ on the line,
+
+$$\|\mathbf v-s\mathbf u\|^2
+=\|\mathbf r+(t-s)\mathbf u\|^2
+=\|\mathbf r\|^2+(t-s)^2\|\mathbf u\|^2.$$
+
+The cross term vanishes because $\mathbf r\cdot\mathbf u=0$. The added term is nonnegative and equals zero only when $s=t$. Thus $\mathbf p$ is uniquely closest, with distance $\|\mathbf r\|$.
+
+::: {.common-mistake}
+**Do not forget the denominator.** Multiplying just $(\mathbf v\cdot\mathbf u)\mathbf u$ works only for a unit direction vector. The coefficient $t$ can be negative: we project onto a whole line, not a ray or a finite segment.
+:::
+
+## 3. Two worked examples
+
+### A diagonal track
+
+For $\mathbf v=(2,0)^T$ and $\mathbf u=(1,1)^T$:
+
+1. Compute $\mathbf v\cdot\mathbf u=2$ and $\mathbf u\cdot\mathbf u=2$; the latter is positive because the direction is nonzero.
+2. Divide to obtain $t=2/2=1$, hence $\mathbf p=(1,1)^T$ on the track.
+3. Subtract to find $\mathbf r=(1,-1)^T$. Check $\mathbf r\cdot\mathbf u=1-1=0$, confirming perpendicularity.
+4. The distance is exactly $\sqrt2\approx1.414$, shorter than the distance 2 to the origin.
+
+### A point behind the direction arrow
+
+For $\mathbf v=(-2,1)^T$ and $\mathbf u=(2,1)^T$:
+
+1. The dot products are $-4+1=-3$ and $4+1=5$.
+2. Thus $t=-3/5$ and $\mathbf p=(-6/5,-3/5)^T$. The negative sign selects the opposite side of the same line.
+3. The residual is $\mathbf r=(-4/5,8/5)^T$. Its dot product with $\mathbf u$ is $-8/5+8/5=0$.
+4. The squared distance is $16/25+64/25=16/5$, so the distance is exactly $4/\sqrt5\approx1.789$.
+
+Every fraction above is exact. Interactive decimal readouts are rounded; small displayed discrepancies need not indicate a failure of perpendicularity.
+
+## 4. The projection is a matrix
+
+The dot product $\mathbf u^T\mathbf v$ is a scalar. Factoring out $\mathbf v$ gives
+
+$$\mathbf p=P\mathbf v,\qquad
+P=\frac{\mathbf u\mathbf u^T}{\mathbf u^T\mathbf u}
+=\frac1{u_1^2+u_2^2}
+\begin{bmatrix}u_1^2&u_1u_2\\u_1u_2&u_2^2\end{bmatrix}.$$
+
+For $(1,1)^T$, this becomes $P=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$, and multiplying by $(2,0)^T$ gives $(1,1)^T$, as before.
+
+Two identities explain its behavior: $P^T=P$ (symmetry) and $P^2=P$ (projecting twice changes nothing). For the second identity, the middle product $\mathbf u^T\mathbf u$ cancels one denominator in $\mathbf u\mathbf u^T\mathbf u\mathbf u^T/(\mathbf u^T\mathbf u)^2$.
+
+Vectors along the line satisfy $P\mathbf u=\mathbf u$: eigenvalue 1. The nonzero perpendicular vector $\mathbf w=(-u_2,u_1)^T$ satisfies $P\mathbf w=\mathbf0$: eigenvalue 0. These independent directions form an eigenbasis. Thus $P$ is diagonalizable, has determinant zero, and has no inverse: projection discards the perpendicular component.
+
+Multiplying $\mathbf u$ by any nonzero scalar leaves $P$ unchanged because numerator and denominator both acquire its square. The zero direction is excluded. If the target were the set consisting only of the origin, its projection would instead be the zero matrix; that is a different target from a line.
+
+## 5. Practice
+
+Use the hints when needed; solutions remain hidden until you request them.
+
+```{=html}
+<div id="projection-exercises"></div>
+<noscript>Enable JavaScript for the graph and checked practice. The examples and derivation remain readable.</noscript>
+<script type="module" src="../../assets/js/lessons/projections.js"></script>
+```
+
+## Chapter summary
+
+A projection separates a vector into a part on a line and a perpendicular error. Dividing the dot product by the direction's squared length gives the coefficient. Perpendicularity proves that the distance is minimal. Its matrix keeps one eigendirection and removes the other.
+
+```{=html}
+<section class="reflection" aria-labelledby="projection-reflection-title">
+<h3 id="projection-reflection-title">Transfer: a track away from the origin</h3>
+<p>A track is a + span{u}, where a = (1, 0), u = (1, 1), and the robot is at v = (3, 0). How can you translate the problem, project, and translate back?</p>
+<label for="projection-reasoning">Your reasoning (optional)</label>
+<textarea id="projection-reasoning" rows="3" aria-describedby="projection-reflection-note"></textarea>
+<p class="reflection-note" id="projection-reflection-note">Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>Translate by subtracting a: v − a = (2, 0). Its projection onto span{(1, 1)} is (1, 1). Add a back to get (2, 1), the closest point on the shifted track. Its error (1, −1) is perpendicular to the track. The shifted projection is generally an affine map, not a linear map.</p></details>
+</section>
+```
+
+[Next: Least squares and fitting a line](least-squares.qmd){.button .primary}
+
+[Previous: Matrix diagonalization](diagonalization.qmd) · [All linear algebra lessons](index.qmd)
