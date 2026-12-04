@@ -7,6 +7,8 @@ project:
   resources:
     - assets/
 website:
+  site-url: https://interactive.iuriimath.com
+  site-path: /
   title: IuriiMath Interactive
   favicon: assets/images/logo.svg
   navbar:
