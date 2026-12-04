@@ -133,6 +133,18 @@ body.quarto-dark .navbar .dropdown-menu {
 
 /* Anchor the desktop menu to its own trigger, rather than the navbar edge. */
 @media (min-width: 992px) {
+  /* A stretched grid item cannot stick while the lesson scrolls. Quarto sets
+     the top offset and viewport height to account for the pinned navbar. */
+  #quarto-margin-sidebar {
+    position: sticky;
+    align-self: start;
+    height: fit-content;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    transition: none;
+  }
+
   .navbar .dropdown-menu {
     position: absolute;
     inset: 100% auto auto 0 !important;
