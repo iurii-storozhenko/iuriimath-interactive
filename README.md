@@ -16,7 +16,7 @@ npm run build
 npm run check:site
 ```
 
-Open the HTTP URL printed by Quarto; JavaScript modules require HTTP rather than opening files directly. The generated static site is in `_site/`. Quarto supplies MathJax for LaTeX; initial equation rendering requires access to its configured MathJax CDN. Calculations and SVG plots run locally without accounts, analytics, or paid services.
+Open the HTTP URL printed by Quarto; JavaScript modules require HTTP rather than opening files directly. The generated static site is in `_site/`. Quarto supplies MathJax for LaTeX; initial equation rendering requires access to its configured MathJax CDN. Calculations and SVG plots run locally without accounts or paid services. Site-wide Google Analytics is configured in `_quarto.yml` with measurement ID `G-3SRV9LYBSK`.
 
 ## Features
 

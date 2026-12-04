@@ -7,6 +7,7 @@ project:
   resources:
     - assets/
 website:
+  google-analytics: "G-3SRV9LYBSK"
   site-url: https://interactive.iuriimath.com
   site-path: /
   title: IuriiMath Interactive
