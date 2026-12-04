@@ -28,7 +28,7 @@ for (const file of pages) {
   if (document.querySelectorAll("main h1").length !== 1)
     issues.push(`${relative(root, file)} needs one main heading`);
   const menu = document.querySelector(".navbar .dropdown-menu");
-  if (!menu || menu.querySelectorAll("a").length !== 6)
+  if (!menu || menu.querySelectorAll("a").length !== 8)
     issues.push(`${relative(root, file)} has an incomplete lesson menu`);
   for (const node of document.querySelectorAll("[href],[src]")) {
     const value = node.getAttribute("href") ?? node.getAttribute("src");

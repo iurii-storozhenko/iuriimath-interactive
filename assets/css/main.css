@@ -338,6 +338,12 @@ body.quarto-light .navbar-toggler-icon {
   color: var(--accent-primary);
   margin-bottom: 1rem;
 }
+.feature-aside .featured-formula {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-style: normal;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .feature-aside p {
   margin: 0.6rem 0;
   font-size: 0.9rem;
@@ -396,7 +402,34 @@ body.quarto-light .navbar-toggler-icon {
     italic 1.8rem Georgia,
     serif;
   color: var(--accent-primary);
-  min-height: 2.5rem;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+}
+.illustration-math {
+  font-style: normal;
+}
+.subject .illustration-math > p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.illustration-math mjx-container {
+  margin: 0 !important;
+}
+#quarto-search-results .search-result-text {
+  overflow-wrap: anywhere;
+}
+#quarto-search-results .search-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding-block: 0.15em;
+}
+#quarto-search-results .search-math mjx-container {
+  margin: 0 !important;
+  color: inherit;
 }
 .catalog-card {
   padding: var(--space-8);

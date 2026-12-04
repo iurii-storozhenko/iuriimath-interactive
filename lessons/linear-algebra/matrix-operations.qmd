@@ -4,7 +4,7 @@ subtitle: "Add entries, scale matrices, and discover the row–column rule"
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 2 of 4</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 2 of 6</span></nav>
 ```
 
 
@@ -163,6 +163,6 @@ Addition and subtraction require equal shapes and combine corresponding entries.
 </section>
 ```
 
-[Next: Eigenvalues and eigenvectors](eigenvalues.qmd){.button .primary}
+[Next: Determinants and area](determinants.qmd){.button .primary}
 
 [Previous: Matrices and their dimensions](matrices.qmd) · [All linear algebra lessons](index.qmd)

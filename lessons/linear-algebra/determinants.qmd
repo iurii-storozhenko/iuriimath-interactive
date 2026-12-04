@@ -15,7 +15,13 @@ A shear changes the shape of a square without changing its area. A reflection ke
 
 ## Learning objectives
 
-Calculate a $2\times2$ determinant, interpret its sign and magnitude, identify area collapse, explain the effect of scaling rows or an entire matrix, and use the determinant rule for composed transformations.
+By the end, you should be able to:
+
+- Calculate a determinant using $ad-bc$.
+- Explain what its size, sign, and zero value tell you about area.
+- Find the area factor when you scale or combine transformations.
+
+**Your route:** calculate one number → interpret its meaning → test it in the diagrams → practise.
 
 ## 1. Follow the columns
 
@@ -24,7 +30,9 @@ For a real matrix $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, the columns
 $$\mathbf u=A\mathbf e_1=\begin{bmatrix}a\\c\end{bmatrix},\qquad
 \mathbf v=A\mathbf e_2=\begin{bmatrix}b\\d\end{bmatrix}$$
 
-are the transformed edges of the unit square. Its image is the parallelogram with vertices $\mathbf0$, $\mathbf u$, $\mathbf u+\mathbf v$, and $\mathbf v$. We want an area factor, but also a way to remember whether the ordered pair of edges has reversed orientation.
+are the transformed edges of the unit square. Here $\mathbf e_1=(1,0)^T$ is one step right, and $\mathbf e_2=(0,1)^T$ is one step up. Multiplying by $A$ sends these steps to its first and second columns, respectively. The superscript $T$ means that we write the listed coordinates as a column vector.
+
+These two new edges determine the whole transformed square. Its image is the parallelogram with vertices $\mathbf0$, $\mathbf u$, $\mathbf u+\mathbf v$, and $\mathbf v$. We want an area factor, but also a way to remember whether the ordered pair of edges has reversed orientation.
 
 ::: {.definition}
 The **determinant** of a $2\times2$ matrix is
@@ -32,11 +40,40 @@ $$\boxed{\det A=ad-bc}.$$
 It is the signed area of the parallelogram spanned by the two columns. Ordinary areas scale by $|\det A|$. A positive determinant preserves orientation, a negative determinant reverses it, and a zero determinant means area collapses.
 :::
 
+Read the result in two parts:
+
+| Determinant | What happens to an area of 1? | Orientation |
+|---|---|---|
+| $3$ | Becomes area 3 | Preserved |
+| $-3$ | Becomes area 3 | Reversed, as in a mirror |
+| $0$ | Becomes area 0 | The shape flattens to a line or point |
+
+**What does orientation mean?** Start with the first column arrow and turn toward the second through the smaller angle. For the identity matrix, that turn is counterclockwise. A positive determinant keeps that order; a negative determinant makes it clockwise. When the determinant is zero, the arrows do not span a two-dimensional region.
+
 Orientation describes the order of two spanning directions, not simply whether an individual vector points left or right. For example, $A=-I$ reverses every vector but has determinant $1$: in the plane it is a half-turn, not an orientation-reversing reflection.
 
-## 2. Why subtract the other diagonal product?
+## 2. Calculate it step by step
 
-Signed area is linear in either edge when the other is fixed. It assigns area $1$ to the ordered pair $(\mathbf e_1,\mathbf e_2)$, area $-1$ when the order is reversed, and area $0$ to parallel edges. Expand the two column vectors using these properties:
+For
+$$A=\begin{bmatrix}2&1\\1&3\end{bmatrix},$$
+
+1. Multiply the top-left and bottom-right entries: $2\cdot3=6$.
+2. Multiply the top-right and bottom-left entries: $1\cdot1=1$.
+3. Subtract the second product from the first: $\det A=6-1=5$.
+4. Interpret: an area of 1 becomes an area of 5, and orientation is preserved because $5>0$.
+
+The transformed square has vertices $(0,0)$, $(2,1)$, $(3,4)$, and $(1,3)$. These come from the origin, the first column, the sum of the columns, and the second column.
+
+::: {.example}
+**A negative result is not a negative ordinary area.** For the coordinate-swap matrix
+$$S=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad \det S=0\cdot0-1\cdot1=-1.$$
+The area stays 1. The minus sign tells us that the transformation acts like a mirror, reversing orientation.
+:::
+
+<details>
+<summary>Optional: why does the formula use subtraction?</summary>
+
+Signed area is linear in either edge when the other is fixed. The ordered pair $(\mathbf e_1,\mathbf e_2)$ has signed area 1; reversing the order gives $-1$; parallel edges give 0. Expanding the column vectors therefore gives
 
 $$\begin{aligned}
 \operatorname{Area}_{\mathrm{signed}}(a\mathbf e_1+c\mathbf e_2,\,b\mathbf e_1+d\mathbf e_2)
@@ -45,13 +82,9 @@ $$\begin{aligned}
 &=ad-bc.
 \end{aligned}$$
 
-The terms involving two copies of the same basis direction vanish because their parallelograms are flat. The minus sign records the reversal of edge order.
+The terms with two copies of the same basis direction vanish because those edges are parallel. The minus sign records reversed edge order. You can continue the lesson without using this derivation.
 
-::: {.example}
-**Calculate and interpret.** For
-$$A=\begin{bmatrix}2&1\\1&3\end{bmatrix},\qquad \det A=2\cdot3-1\cdot1=5.$$
-The transformed square has vertices $(0,0)$, $(2,1)$, $(3,4)$, and $(1,3)$. Its area is $5$, and the edge order retains positive orientation. Compare this with $\begin{bmatrix}0&1\\1&0\end{bmatrix}$, whose determinant is $-1$: the coordinates swap, reversing orientation but preserving ordinary area.
-:::
+</details>
 
 ::: {.prediction}
 **Predict first.** Will a shear with determinant $1$ leave the square unchanged?
@@ -69,7 +102,7 @@ For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, the second column is twice the fir
 
 The zero matrix maps the plane to a point. Both cases have zero determinant, but they lose different amounts of information. A determinant alone does not give the exact dimension of the image.
 
-For a real $2\times2$ matrix, these statements are equivalent: the determinant is nonzero, the columns are independent, the image fills the plane, and the matrix has an inverse. We will construct that inverse in the next lesson.
+**The key test:** if $\det A=0$, the transformation loses at least one direction. If $\det A\ne0$, the two column directions are independent: neither is just a multiple of the other, and their combinations can reach every point in the plane. In that case, the transformation can be undone by an inverse. We will build that inverse in the next lesson.
 
 ## 4. Scale and compose
 
@@ -86,11 +119,15 @@ For a $2\times2$ matrix, the following rules can be checked directly from $ad-bc
 **Doubling a matrix doubles both edges.** Thus $\det(2A)=4\det A$, not $2\det A$, in two dimensions. In dimension $n$, scaling the entire matrix gives $\det(kA)=k^n\det A$.
 :::
 
+For example, if $A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$, then $\det A=2$. Doubling the entire matrix gives $2A=\begin{bmatrix}4&0\\0&2\end{bmatrix}$, with determinant $8=4\cdot2$. Both edge directions were doubled.
+
 Now apply $B$ and then $A$. Areas first scale by $|\det B|$ and then by $|\det A|$; orientation signs multiply too. Consequently,
 
 $$\boxed{\det(AB)=\det(A)\det(B)}.$$
 
 For example, two reflections each have determinant $-1$, so their composition has determinant $1$. If either factor collapses all two-dimensional area, the composition cannot restore that area.
+
+**Read the product from right to left:** $\mathbf x\xrightarrow{B}B\mathbf x\xrightarrow{A}AB\mathbf x$. For example, an area factor of 2 followed by a factor of 3 gives a factor of 6.
 
 ```{=html}
 <div id="determinant-product"></div>

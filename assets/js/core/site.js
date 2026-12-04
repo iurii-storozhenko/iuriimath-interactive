@@ -1,4 +1,7 @@
 import { initLessonSharing } from "./sharing.js";
+import { initSearchMath } from "./search-math.js";
+import { initResponsiveLayout } from "./responsive.js";
+import { initFeaturedLesson } from "./featured-lesson.js";
 // Quarto/Bootstrap owns dropdown behavior. Add semantics, current-page state,
 // and mobile disclosure cleanup without a competing menu implementation.
 const instances = new WeakMap();
@@ -91,4 +94,7 @@ export function enhanceNavigation(doc = document) {
 if (typeof document !== "undefined") {
   enhanceNavigation();
   initLessonSharing();
+  initSearchMath();
+  initResponsiveLayout();
+  initFeaturedLesson();
 }

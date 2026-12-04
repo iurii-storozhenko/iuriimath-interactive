@@ -5,7 +5,7 @@ export function svgNode(name, attrs = {}) {
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   return n;
 }
-export function graph(parent, label, range = 4) {
+export function graph(parent, label, range = 4, axes = null) {
   const svg = svgNode("svg", {
     viewBox: "0 0 400 400",
     role: "img",
@@ -67,8 +67,14 @@ export function graph(parent, label, range = 4) {
         ],
         "axis-arrow",
       );
-      this.text([R * 0.8, -R * 0.12], label.includes("Complex") ? "Re λ" : "x");
-      this.text([R * 0.08, R * 0.86], label.includes("Complex") ? "Im λ" : "y");
+      this.text(
+        [R * 0.8, -R * 0.12],
+        axes?.[0] ?? (label.includes("Complex") ? "Re λ" : "x"),
+      );
+      this.text(
+        [R * 0.08, R * 0.86],
+        axes?.[1] ?? (label.includes("Complex") ? "Im λ" : "y"),
+      );
       for (const value of [-R / 2, R / 2]) {
         const tick = Number(value.toPrecision(3)).toString();
         this.text([value, -R * 0.1], tick, "middle");

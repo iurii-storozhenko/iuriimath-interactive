@@ -2,7 +2,7 @@
 
 **Explore Mathematics. Discover Patterns. Understand Why.**
 
-An open-source, client-side mathematics textbook built with Quarto. Four connected lessons cover matrix dimensions, matrix operations, eigenvalues, and diagonalization through ten live experiments and fourteen exercises with hints, solutions, and numerical feedback.
+An open-source, client-side mathematics textbook built with Quarto. Six connected lessons cover matrix dimensions, operations, determinants, inverses and linear systems, eigenvalues, and diagonalization through fourteen live experiments and twenty exercises with hints, solutions, and numerical feedback.
 
 ## Develop locally
 
@@ -29,22 +29,13 @@ Open the HTTP URL printed by Quarto; JavaScript modules require HTTP rather than
 - Predict/reveal prompts, guided observations, and optional written reflections in every lesson.
 - An accessible Lessons dropdown, shared native selects, and keyboard-friendly matrix inspection.
 - Lesson sharing via Facebook, LinkedIn, WhatsApp, X, Copy link, Email, and the native share menu on supported devices.
-- Fourteen checked exercises; responsive layout and Quarto light/dark themes.
+- Determinants as signed area factors, inverse recovery, and line-intersection systems.
+- Twenty checked exercises; responsive layout and Quarto light/dark themes.
 - Scaled numerical solver tested on complex, repeated, defective, singular, tiny, and large matrices.
 
 ## Add a lesson
 
 Create `lessons/<subject>/<slug>.qmd`, write theory using LaTeX, and load a lesson-specific ES module with a relative path. Reuse the controls, graphs, equation renderer, and exercise component in `assets/js/core/`. Put numerical logic in a DOM-free module and add meaningful Node tests. Link the lesson from its subject and the catalog only when ready. See [architecture](docs/architecture.md).
-
-## Printable notes
-
-`lessons/linear-algebra/eigenvalues-notes.qmd` contains static theory, diagrams, exercises, and answers. Install a TeX distribution with `quarto install tinytex`, then run:
-
-```sh
-npm run pdf
-```
-
-The PDF build needs TeX and is independent of the HTML website. It does not include interactive controls. The checked-in download is `assets/notes/eigenvalues.pdf`. After editing the notes, rebuild and copy the generated PDF there. HTML remains the primary format.
 
 ## Deployment
 
@@ -52,6 +43,6 @@ See [deployment instructions](docs/deployment.md) for GitHub Pages, a subdomain,
 
 ## Verification and limits
 
-Run `npm test` for mathematical and DOM regressions, `npm run build` for the complete website, and `npm run check:site` for generated-page checks. See [verification](docs/verification.md) and the [refinement report](docs/refinement-report.md) for actual results and limitations. Graph windows clip escaping trajectories; field arrows are normalized. UI coefficient sliders are limited to [−3,3]. Numerical alignment is approximate. Future subjects are labeled coming soon. PDF generation requires a separately installed TeX toolchain.
+Run `npm test` for mathematical and DOM regressions, `npm run build` for the complete website, and `npm run check:site` for generated-page checks. See [verification](docs/verification.md) and the [refinement report](docs/refinement-report.md) for actual results and limitations. Graph windows clip escaping trajectories; field arrows are normalized. UI coefficient sliders are limited to [−3,3]. Numerical alignment is approximate. Future subjects are labeled coming soon.
 
 MIT licensed. Main website: https://iuriimath.com

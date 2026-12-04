@@ -8,12 +8,12 @@ Follow the lessons in order, or choose a topic to revisit. Each combines theory,
 
 ::: {.catalog-card}
 ::: {.eyebrow}
-Linear algebra · Start here
+Linear algebra · Lesson 1
 :::
 
 ## Matrices and their dimensions
 
-Read matrix sizes, locate entries by row and column, and explore how transposition exchanges the dimensions.
+Read matrix sizes, locate entries by row and column, and explore transposition.
 
 ::: {.feature-meta}
 [2 experiments]{.status} [3 exercises]{.status}
@@ -24,12 +24,12 @@ Read matrix sizes, locate entries by row and column, and explore how transpositi
 
 ::: {.catalog-card}
 ::: {.eyebrow}
-Linear algebra · Build your skills
+Linear algebra · Lesson 2
 :::
 
 ## Matrix operations
 
-Add, subtract, and scale matrices. Discover the row–column rule for products and check which shapes are compatible.
+Add, subtract, and scale matrices. Discover the row–column rule for products.
 
 ::: {.feature-meta}
 [2 experiments]{.status} [3 exercises]{.status}
@@ -40,12 +40,44 @@ Add, subtract, and scale matrices. Discover the row–column rule for products a
 
 ::: {.catalog-card}
 ::: {.eyebrow}
-Linear algebra · Explore transformations
+Linear algebra · Lesson 3
+:::
+
+## Determinants and area
+
+Measure signed area, distinguish orientation from shape, and explore composed area factors.
+
+::: {.feature-meta}
+[2 experiments]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](linear-algebra/determinants.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Lesson 4
+:::
+
+## Inverse matrices and linear systems
+
+Undo transformations and investigate unique, infinite, and inconsistent solution sets.
+
+::: {.feature-meta}
+[2 experiments]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](linear-algebra/inverse-matrices.qmd){.button .primary}
+:::
+
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Lesson 5
 :::
 
 ## Eigenvalues and eigenvectors
 
-Explore linear transformations, invariant directions, complex roots, and continuous-time stability.
+Explore invariant directions, complex roots, and continuous-time stability.
 
 ::: {.feature-meta}
 [4 experiments]{.status} [5 exercises]{.status}
@@ -56,12 +88,12 @@ Explore linear transformations, invariant directions, complex roots, and continu
 
 ::: {.catalog-card}
 ::: {.eyebrow}
-Linear algebra · Connect the ideas
+Linear algebra · Lesson 6
 :::
 
 ## Matrix diagonalization
 
-Change to an eigenvector basis, discover when diagonalization is possible, and use it to compute matrix powers.
+Change to an eigenvector basis and compute matrix powers through independent scalings.
 
 ::: {.feature-meta}
 [2 experiments]{.status} [3 exercises]{.status}

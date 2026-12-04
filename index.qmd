@@ -14,44 +14,91 @@ toc: false
       <h1 id="home-heading">Don’t just learn mathematics.<br>Experiment with it.</h1>
       <p class="lead">Change a parameter. Test a prediction. Discover why it works. Explore mathematical ideas through connected lessons, live graphs, and guided experiments.</p>
       <div class="actions">
-        <a class="button primary" href="lessons/linear-algebra/matrices.html">Start with matrices</a>
+        <a class="button primary" data-hero-lesson-link href="lessons/linear-algebra/eigenvalues.html">Explore eigenvalues</a>
         <a class="button" href="lessons/index.html">Explore lessons</a>
       </div>
     </div>
     <figure class="hero-visual">
       <svg viewBox="0 0 400 320" role="img" aria-labelledby="hero-graph-title">
-        <title id="hero-graph-title">A unit square stretched horizontally by a diagonal matrix. The horizontal direction scales by two; the vertical direction stays unchanged.</title>
-        <defs><pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--border)" stroke-width="1"/></pattern></defs>
-        <rect x="20" y="15" width="360" height="260" fill="url(#hero-grid)"/>
-        <g fill="none" stroke="var(--text-secondary)" stroke-width="1.25"><path d="M20 225H380M92 275V15"/><path d="M372 220L380 225L372 230M87 23L92 15L97 23"/></g>
-        <path d="M92 225H284V129H92Z" fill="var(--accent-primary)" fill-opacity=".09" stroke="var(--accent-primary)" stroke-width="2"/>
-        <path d="M92 225H188V129H92Z" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="6 4"/>
-        <g fill="none" stroke="var(--accent-primary)" stroke-width="3"><path d="M92 225H284m-10-6 10 6-10 6M92 225V129m-6 10 6-10 6 10"/></g>
-        <g font-family="Georgia,serif" font-style="italic" font-size="18" fill="var(--text-primary)"><text x="300" y="207">A e₁</text><text x="104" y="115">A e₂</text><text x="360" y="246">x</text><text x="73" y="35">y</text></g>
-        <g font-family="system-ui,sans-serif" font-size="12" fill="var(--text-secondary)"><text x="185" y="247">1</text><text x="280" y="247">2</text><text x="72" y="134">1</text><text x="145" y="305">A = diag(2, 1)</text></g>
-      </svg>
-      <figcaption>A transformation, two invariant directions.</figcaption>
+<title id="hero-graph-title">For v = (1, 1), Av = (3, 3) = 3v: the direction stays the same.</title><g font-family="system-ui, sans-serif"><text x="200" y="32" font-size="19" fill="var(--text-primary)" text-anchor="middle">An eigenvector stays on its line</text><g opacity=".65"><g fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M41.2,232L348.4,232"/><path d="M340.4,236L348.4,232L340.4,228"/></g><g fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M70,260.8L70,49.60000000000002"/><path d="M74,57.60000000000002L70,49.60000000000002L66,57.60000000000002"/></g></g><g data-vector="3,3" data-origin="70,232" data-tip="214,88"><g fill="none" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M70,232L214,88"/><path d="M211.17157287525382,96.48528137423857L214,88L205.51471862576145,90.8284271247462"/></g></g><g data-vector="1,1" data-origin="70,232" data-tip="118,184"><g fill="none" stroke="var(--accent-secondary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M70,232L118,184" stroke-dasharray="5 5"/><path d="M115.1715728752538,192.48528137423855L118,184L109.51471862576143,186.82842712474618"/></g></g><text x="231" y="84" font-size="18" fill="var(--accent-primary)" text-anchor="start">Av = (3, 3)</text><text x="137" y="193" font-size="18" fill="var(--accent-secondary)" text-anchor="start">v = (1, 1)</text><text x="359" y="255" font-size="17" fill="var(--text-secondary)" text-anchor="middle">x</text><text x="48" y="56" font-size="17" fill="var(--text-secondary)" text-anchor="middle">y</text><g data-matrix-values="2,1,1,2"><path d="M101,257H94V305H101M159,257H166V305H159" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/><text x="118" y="275.3" font-size="18" fill="var(--text-primary)" text-anchor="middle">2</text><text x="142" y="275.3" font-size="18" fill="var(--text-primary)" text-anchor="middle">1</text><text x="118" y="299.3" font-size="18" fill="var(--text-primary)" text-anchor="middle">1</text><text x="142" y="299.3" font-size="18" fill="var(--text-primary)" text-anchor="middle">2</text></g><text x="77" y="286" font-size="18" fill="var(--text-primary)" text-anchor="middle">A =</text><text x="286" y="286" font-size="23" fill="var(--accent-primary)" text-anchor="middle">Av = 3v</text></g>
+</svg>
+      <figcaption>For v = (1, 1), Av = (3, 3) = 3v: the direction stays the same.</figcaption>
     </figure>
   </section>
   <div class="home-principle"><span>Explore mathematics. Discover patterns. Understand why.</span><span>Open source · No account required</span></div>
-  <section class="feature" aria-labelledby="featured-title">
+  <section class="feature" data-featured-lesson="eigenvalues" aria-labelledby="featured-title">
     <div>
       <p class="eyebrow">Start exploring · Linear algebra</p>
       <h2 id="featured-title">Eigenvalues and eigenvectors</h2>
-      <p>Discover how matrices transform space and why certain directions remain unchanged. Then connect that geometry to the behavior of a dynamical system.</p>
-      <div class="feature-meta"><span>4 experiments</span><span>5 exercises</span><span>Undergraduate</span></div>
-      <a class="button primary" href="lessons/linear-algebra/eigenvalues.html">Explore the lesson</a>
+      <p data-featured-description>Discover how matrices transform space and why certain directions remain unchanged. Then connect that geometry to the behavior of a dynamical system.</p>
+      <div class="feature-meta" data-featured-meta><span>4 experiments</span><span>5 exercises</span><span>Undergraduate</span></div>
+      <a class="button primary" data-featured-link href="lessons/linear-algebra/eigenvalues.html">Explore the lesson</a>
     </div>
     <div class="feature-aside"><div class="formula" aria-label="A v equals lambda v">Av = λv</div><p>Transform a square and its basis.</p><p>Find a direction that stays on its line.</p><p>Watch real roots become complex.</p><p>Investigate stability in the phase plane.</p></div>
   </section>
   <section aria-labelledby="subjects-title">
-    <div class="section-heading"><h2 id="subjects-title">Explore by subject</h2><p>Four connected lessons, from the fundamentals onward.</p></div>
+    <div class="section-heading"><h2 id="subjects-title">Explore by subject</h2><p>Six connected lessons, from the fundamentals onward.</p></div>
     <div class="cards">
-      <article class="subject available"><div class="illustration" aria-hidden="true">Av = λv</div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 4 lessons</a></article>
-      <article class="subject"><div class="illustration" aria-hidden="true">∫ f(x) dx</div><h3>Calculus</h3><p>Change, accumulation, and the power of local approximations.</p><span class="status">Coming soon</span></article>
+      <article class="subject available"><div class="illustration" aria-hidden="true">Av = λv</div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 6 lessons</a></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\displaystyle\int f(x)\,\mathrm{d}x$
+
+```{=html}
+      </div><h3>Calculus</h3><p>Change, accumulation, and the power of local approximations.</p><span class="status">Coming soon</span></article>
       <article class="subject"><div class="illustration" aria-hidden="true">ẋ = Ax</div><h3>Differential equations</h3><p>Patterns and trajectories in systems that evolve over time.</p><span class="status">Coming soon</span></article>
       <article class="subject"><div class="illustration" aria-hidden="true">P(X ≤ x)</div><h3>Probability</h3><p>Randomness, distributions, and long-run behavior.</p><span class="status">Coming soon</span></article>
       <article class="subject"><div class="illustration" aria-hidden="true">mẍ + kx = 0</div><h3>Mechanics</h3><p>Motion, oscillations, and the mathematics of physical systems.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\sin^2\theta+\cos^2\theta=1$
+
+```{=html}
+      </div><h3>Trigonometry</h3><p>Angles, triangles, and the patterns of periodic motion.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$ax^2+bx+c=0$
+
+```{=html}
+      </div><h3>Algebra</h3><p>Equations, functions, and the patterns behind symbolic reasoning.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$a^2+b^2=c^2$
+
+```{=html}
+      </div><h3>Geometry</h3><p>Shapes, distances, and angles, from triangles to spatial reasoning.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\bar{x}=\frac{1}{n}\sum x_i$
+
+```{=html}
+      </div><h3>Statistics</h3><p>Explore data, compare distributions, and draw conclusions from samples.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\binom{n}{k}$
+
+```{=html}
+      </div><h3>Discrete mathematics</h3><p>Counting, logic, graphs, and the structures behind algorithms.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$\gcd(a,b)=1$
+
+```{=html}
+      </div><h3>Number theory</h3><p>Primes, divisibility, and the surprising patterns of whole numbers.</p><span class="status">Coming soon</span></article>
+      <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
+```
+
+$z=a+bi$
+
+```{=html}
+      </div><h3>Complex numbers</h3><p>Connect real and imaginary parts through geometry in the complex plane.</p><span class="status">Coming soon</span></article>
     </div>
   </section>
 </div>

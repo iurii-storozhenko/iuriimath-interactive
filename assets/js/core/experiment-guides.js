@@ -1,8 +1,24 @@
 const guides = {
-  "determinant-area": ["Compare Identity, Reflection, and Singular.", "Area can stay unchanged while orientation reverses, or collapse to zero.", "The determinant is a signed area factor; its absolute value is the ordinary area factor."],
-  "determinant-product": ["Choose Reflection for both A and B, then make one factor Singular.", "Two orientation reversals cancel; a collapsed area stays collapsed.", "The signed area factors multiply: det(AB) = det(A)det(B)."],
-  "inverse-recovery": ["Compare Shear with Singular.", "An invertible map recovers the original vector; a singular map has no recovery formula.", "An inverse can undo a transformation only when no information has been lost."],
-  "system-solutions": ["Switch between Unique, Infinite, and No solution.", "Equation lines can intersect once, coincide, or be incompatible.", "Invertibility decides uniqueness, while a singular system also depends on its right-hand side."],
+  "determinant-area": [
+    "Choose Identity, then Stretch, then Reflection, then Singular. Read the determinant after each click.",
+    "The area changes from 1 to 2 to 1 to 0. Reflection has determinant −1 even though its ordinary area is 1.",
+    "The determinant is a signed area factor; its absolute value is the ordinary area factor.",
+  ],
+  "determinant-product": [
+    "Choose Reflection for both A and B: (−1) × (−1) = 1. Then change B to Singular.",
+    "Two orientation reversals cancel; a collapsed area stays collapsed.",
+    "The signed area factors multiply: det(AB) = det(A)det(B).",
+  ],
+  "inverse-recovery": [
+    "Choose Stretch, then Shear, then Singular. The starting vector is always x = (1, 0.5).",
+    "Blue shows Ax. When an inverse exists, the dashed green recovery arrow lies on the original cyan arrow. With Singular, no recovery arrow is shown.",
+    "An inverse can undo a transformation only when no information has been lost.",
+  ],
+  "system-solutions": [
+    "Choose Unique, then Infinite, then No solution. Compare the two equations below the graph.",
+    "Unique marks one intersection. Infinite places both lines on top of each other. No solution separates them into parallel lines.",
+    "Invertibility decides uniqueness, while a singular system also depends on its right-hand side.",
+  ],
   transform: [
     "Choose Identity, then Shear.",
     "The square changes shape even though both determinants equal 1.",

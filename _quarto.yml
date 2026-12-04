@@ -4,10 +4,8 @@ project:
   render:
     - "*.qmd"
     - "lessons/**/*.qmd"
-    - "!lessons/linear-algebra/eigenvalues-notes.qmd"
   resources:
     - assets/
-    - lessons/linear-algebra/eigenvalues-notes.qmd
 website:
   title: IuriiMath Interactive
   favicon: assets/images/logo.svg
@@ -30,6 +28,10 @@ website:
             href: lessons/linear-algebra/matrices.qmd
           - text: Matrix operations
             href: lessons/linear-algebra/matrix-operations.qmd
+          - text: Determinants and area
+            href: lessons/linear-algebra/determinants.qmd
+          - text: Inverse matrices and linear systems
+            href: lessons/linear-algebra/inverse-matrices.qmd
           - text: Eigenvalues and eigenvectors
             href: lessons/linear-algebra/eigenvalues.qmd
           - text: Matrix diagonalization
@@ -61,6 +63,7 @@ format:
       - assets/css/navigation.css
       - assets/css/lessons.css
       - assets/css/interactive.css
+      - assets/css/responsive.css
     html-math-method: mathjax
     toc: true
     smooth-scroll: false

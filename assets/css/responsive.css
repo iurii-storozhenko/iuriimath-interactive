@@ -1,0 +1,202 @@
+/* Keep oversized mathematics and matrices inside their own scroll areas. */
+main mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+main mjx-container:not([display="true"]) {
+  display: inline-block;
+  vertical-align: middle;
+  padding-block: 0.15em;
+}
+.matrix-table-wrap,
+.table-scroll {
+  min-width: 0;
+  overscroll-behavior-x: contain;
+}
+.matrix-table td button {
+  min-height: 44px;
+  min-width: 44px;
+}
+[data-responsive-scroll]:focus-visible {
+  outline-offset: -3px;
+}
+/* Quarto clamps snippets to two short lines, which can cut matrix rows off. */
+:is(#quarto-search-results, .aa-DetachedOverlay)
+  .search-result-text:has(.search-math) {
+  display: block;
+  -webkit-line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+  line-height: 1.65;
+}
+:is(#quarto-search-results, .aa-DetachedOverlay) .search-result-link,
+:is(#quarto-search-results, .aa-DetachedOverlay) .search-result-container,
+:is(#quarto-search-results, .aa-DetachedOverlay) .search-result-text-container {
+  min-width: 0;
+  max-width: 100%;
+}
+:is(#quarto-search-results, .aa-DetachedOverlay) .search-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding-block: 0.2em;
+  overscroll-behavior-x: contain;
+}
+:is(#quarto-search-results, .aa-DetachedOverlay) .search-math mjx-container {
+  margin: 0 !important;
+  color: inherit;
+}
+@media (max-width: 991.98px) {
+  .navbar-brand-container {
+    min-width: 0;
+    flex: 1 1 0;
+    gap: 0.4rem;
+    margin-inline: 0 !important;
+  }
+  .navbar-brand-container .navbar-brand {
+    min-width: 0;
+    margin-right: 0;
+  }
+  .navbar-brand-container .navbar-brand:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .navbar .navbar-nav-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .navbar .navbar-collapse {
+    max-height: calc(var(--visual-viewport-height, 100dvh) - 5rem);
+    overscroll-behavior-y: contain;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .navbar #quarto-search {
+    flex-shrink: 0;
+  }
+  .navbar #quarto-search .aa-SubmitButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 650px) {
+  .home-hero > *,
+  .feature > *,
+  .subject .illustration {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .subject .illustration {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+  h1,
+  h2,
+  h3,
+  .button,
+  .presets button {
+    overflow-wrap: anywhere;
+  }
+  main .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .home-hero .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .home-hero .actions .button {
+    width: 100%;
+  }
+  .navbar {
+    padding-inline: max(0.6rem, env(safe-area-inset-left, 0px))
+      max(0.6rem, env(safe-area-inset-right, 0px));
+  }
+  .matrix-editor input,
+  .aa-DetachedFormContainer .aa-Input {
+    font-size: 1rem;
+  }
+  .matrix-actions > button {
+    flex: 1 1 8rem;
+  }
+  .exercise .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .exercise .actions button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+  main summary {
+    min-height: 44px;
+    padding-block: 0.6rem;
+  }
+  .graph text {
+    font-size: 18px;
+  }
+  .aa-DetachedContainer,
+  .aa-DetachedContainer.aa-DetachedContainer--modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: var(--visual-viewport-height, 100dvh);
+    max-height: var(--visual-viewport-height, 100dvh);
+    margin: 0;
+    border-radius: 0;
+  }
+  .aa-DetachedFormContainer {
+    flex-shrink: 0;
+    gap: 0.25rem;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) 0.5rem 0.5rem;
+  }
+  .aa-DetachedFormContainer .aa-Form,
+  .aa-DetachedFormContainer .aa-InputWrapper {
+    min-width: 0;
+  }
+  .aa-DetachedFormContainer .aa-Form {
+    flex: 1 1 0;
+  }
+  .aa-DetachedFormContainer .aa-Input,
+  .aa-DetachedFormContainer button {
+    min-height: 44px;
+  }
+  .aa-DetachedFormContainer .aa-ClearButton,
+  .aa-DetachedFormContainer .aa-SubmitButton {
+    min-width: 44px;
+  }
+  .aa-DetachedFormContainer .aa-DetachedCancelButton {
+    padding-inline: 0.5rem;
+    flex-shrink: 0;
+  }
+  .aa-DetachedContainer .aa-Panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .aa-DetachedContainer.aa-DetachedContainer--modal .aa-PanelLayout {
+    position: static;
+    max-height: none;
+  }
+  .aa-DetachedContainer::after {
+    display: none;
+  }
+  .aa-DetachedOverlay .search-result-text-container {
+    margin-left: 1rem;
+  }
+}
+@media (max-width: 359px) {
+  .exercise .actions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (pointer: coarse) {
+  main button,
+  main .button,
+  .navbar button {
+    touch-action: manipulation;
+  }
+}
