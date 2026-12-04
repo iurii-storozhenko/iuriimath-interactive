@@ -6,7 +6,9 @@ After installing Quarto and Node, run `npm ci`, `npm test`, `quarto render`, and
 
 In the repository's Settings → Pages, select **GitHub Actions** as the build source. Ensure Actions are enabled and the `github-pages` environment permits deployment from `main`. Push the source using your normal review process. Pull requests run tests and build without publishing.
 
-When publication is authorized, run **Build and publish** from Actions on `main` and explicitly enable **Publish the built site to GitHub Pages**. The workflow installs Quarto and Node, runs tests, builds HTML, uploads the Pages artifact, then deploys it with scoped Pages permissions. There is no automatic push-triggered deployment. The repository owner may need to approve the environment or adjust repository permissions.
+Every push to `main` automatically runs **Build and publish**. The workflow installs Quarto and Node, runs tests, builds HTML, checks the generated site, uploads the Pages artifact, then deploys it with scoped Pages permissions. Failed checks prevent publication. Commits on other branches do not publish; merging a pull request into `main` triggers publication.
+
+For manual publication, run **Build and publish** from Actions on `main` and explicitly enable **Publish the built site to GitHub Pages**. The repository owner may need to approve the environment or adjust repository permissions.
 
 For project Pages, optionally set these values in `_quarto.yml` before building:
 

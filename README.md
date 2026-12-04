@@ -40,7 +40,7 @@ Create `lessons/<subject>/<slug>.qmd`, write theory using LaTeX, and load a less
 
 ## Deployment
 
-See [deployment instructions](docs/deployment.md) for GitHub Pages, a subdomain, or `/interactive/` on the main domain. Pull requests build only. Publication requires manually running the workflow with its deployment checkbox enabled. Nothing is published by local build commands.
+See [deployment instructions](docs/deployment.md) for GitHub Pages, a subdomain, or `/interactive/` on the main domain. Every push to `main` runs checks and publishes automatically when they pass. Pull requests build only. Manual publication is also available through the workflow's deployment checkbox. Nothing is published by local build commands.
 
 ## Verification and limits
 
