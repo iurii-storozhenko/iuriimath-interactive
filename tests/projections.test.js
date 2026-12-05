@@ -94,5 +94,5 @@ test("the seventh lesson is registered in both catalogs, navbar and sequence", (
   for (const file of ['lessons/index.qmd','lessons/linear-algebra/index.qmd','lessons/linear-algebra/diagonalization.qmd'])
     assert.match(readFileSync(file,'utf8'), /projections.qmd/);
   for (const name of ['matrices','matrix-operations','determinants','inverse-matrices','eigenvalues','diagonalization','projections'])
-    assert.match(readFileSync(`lessons/linear-algebra/${name}.qmd`,'utf8'),/of 8/);
+    assert.match(readFileSync(`lessons/linear-algebra/${name}.qmd`,'utf8'),/of 9/);
 });

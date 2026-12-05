@@ -4,7 +4,7 @@ subtitle: "Turn inconsistent measurements into a best fit using perpendicular er
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 8 of 8</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 8 of 9</span></nav>
 ```
 
 ::: {.lesson-intro}
@@ -134,4 +134,4 @@ Least squares minimizes a sum of squared residuals. Line fitting becomes a proje
 </section>
 ```
 
-[Previous: Orthogonal projections and closest points](projections.qmd) · [All linear algebra lessons](index.qmd)
+[Previous: Orthogonal projections and closest points](projections.qmd) · [Next: Gram–Schmidt and orthonormal bases](gram-schmidt.qmd) · [All linear algebra lessons](index.qmd)

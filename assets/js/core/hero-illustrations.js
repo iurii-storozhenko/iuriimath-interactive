@@ -267,7 +267,23 @@ function leastSquares() {
     text(200, 268, "Best fit: y = x/2 + 1", 20, primary) +
     text(200, 296, "Dashed segments show vertical errors", 16, muted);
 }
+function gramSchmidt() {
+  const origin = [160, 170], unit = 55;
+  return heading("Remove overlap, then normalize") +
+    axes(origin, unit, [2.8, 1.8]) +
+    vector(origin, [2,0], unit, primary) +
+    vector(origin, [1,1], unit, secondary) +
+    vector(origin, [1,-1], unit, secondary) +
+    text(295, 163, "b", 18, primary) +
+    text(225, 106, "p", 18, secondary) +
+    text(225, 242, "w", 18, secondary) +
+    text(200, 285, "(2, 0) = (1, 1) + (1, −1)", 19, ink);
+}
 export const heroIllustrations = {
+  "gram-schmidt": {
+    caption: "For a = (1, 1) and b = (2, 0), the projection is (1, 1) and the perpendicular remainder is (1, −1).",
+    draw: gramSchmidt,
+  },
   "least-squares": {
     caption: "For readings (1, 0, 2) at x = −1, 0, 1, the best-fit line is y = x/2 + 1; its squared-error sum is 3/2.",
     draw: leastSquares,

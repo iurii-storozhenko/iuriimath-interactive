@@ -2,7 +2,7 @@
 
 **Explore Mathematics. Discover Patterns. Understand Why.**
 
-An open-source, client-side mathematics textbook built with Quarto. Eight connected lessons cover matrix dimensions, operations, determinants, inverses and linear systems, eigenvalues, diagonalization, orthogonal projections, and least squares through sixteen live experiments and twenty-six exercises with hints, solutions, and numerical feedback.
+An open-source, client-side mathematics textbook built with Quarto. Nine connected lessons cover matrix dimensions, operations, determinants, inverses and linear systems, eigenvalues, diagonalization, orthogonal projections, least squares, and Gram–Schmidt through seventeen live experiments and twenty-nine exercises with hints, solutions, and numerical feedback.
 
 ## Develop locally
 

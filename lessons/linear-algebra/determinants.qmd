@@ -4,7 +4,7 @@ subtitle: "Measure how a matrix changes size, orientation, and dimension"
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 3 of 8</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 3 of 9</span></nav>
 ```
 
 ::: {.lesson-intro}

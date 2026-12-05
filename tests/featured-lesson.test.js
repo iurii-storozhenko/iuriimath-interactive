@@ -17,8 +17,8 @@ function memory() {
   };
 }
 
-test("all eight published lessons can be selected and the previous lesson is excluded", () => {
-  assert.equal(featuredLessons.length, 8);
+test("all nine published lessons can be selected and the previous lesson is excluded", () => {
+  assert.equal(featuredLessons.length, 9);
   featuredLessons.forEach((lesson, i) =>
     assert.equal(chooseFeaturedLesson(null, () => i / featuredLessons.length).id, lesson.id),
   );

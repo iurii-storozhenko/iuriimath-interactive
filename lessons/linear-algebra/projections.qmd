@@ -4,7 +4,7 @@ subtitle: "Drop a perpendicular, minimize an error, and recognize a projection m
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 7 of 8</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 7 of 9</span></nav>
 ```
 
 ::: {.lesson-intro}

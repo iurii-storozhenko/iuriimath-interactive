@@ -4,7 +4,7 @@ subtitle: "Discovering the Geometry of Linear Transformations"
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 5 of 8</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 5 of 9</span></nav>
 ```
 
 
@@ -183,7 +183,7 @@ Start with a direct calculation, then interpret a rotation, construct a saddle, 
 
 ```{=html}
 <div id="exercises"></div>
-<noscript>The experiments and answer checking require JavaScript. All theory is readable above; printable exercises and answers are available in the lesson notes source.</noscript>
+<noscript>The experiments and answer checking require JavaScript. The theory and worked examples remain readable above.</noscript>
 <script type="module" src="../../assets/js/lessons/eigenvalues.js"></script>
 ```
 

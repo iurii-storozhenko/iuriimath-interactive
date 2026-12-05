@@ -105,10 +105,10 @@ test("fit controls synchronize graph, equations, table, presets, and resets", as
 test("eighth lesson registration, counts, and homepage illustration agree", () => {
   for (const file of ['lessons/index.qmd','lessons/linear-algebra/index.qmd','lessons/linear-algebra/projections.qmd'])
     assert.match(readFileSync(file,'utf8'),/least-squares.qmd/);
-  assert.match(readFileSync('index.qmd','utf8'),/Explore 8 lessons/);
-  assert.match(readFileSync('about.qmd','utf8'),/eight chapters/);
+  assert.match(readFileSync('index.qmd','utf8'),/Explore 9 lessons/);
+  assert.match(readFileSync('about.qmd','utf8'),/nine chapters/);
   for (const id of ['matrices','matrix-operations','determinants','inverse-matrices','eigenvalues','diagonalization','projections','least-squares'])
-    assert.match(readFileSync(`lessons/linear-algebra/${id}.qmd`,'utf8'), /of 8/);
+    assert.match(readFileSync(`lessons/linear-algebra/${id}.qmd`,'utf8'), /of 9/);
   const {document}=setup(`<html><body><svg>${renderHeroIllustration('least-squares')}</svg></body></html>`);
   const samples=[...document.querySelectorAll('[data-sample]')]; assert.equal(samples.length,3);
   const r=fitThreeSamples(samples.map(node=>Number(node.getAttribute('data-sample').split(',')[1])));

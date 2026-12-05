@@ -134,6 +134,17 @@ export const featuredLessons = [
       "Explain why a residual vector is perpendicular to the column space.",
     ],
   },
+  {
+    id: "gram-schmidt",
+    title: "Gram–Schmidt and orthonormal bases",
+    cta: "Explore Gram–Schmidt",
+    description: "Subtract projection overlap to build perpendicular unit directions. Reconstruct the original vectors through QR factorization.",
+    experiments: 1,
+    exercises: 3,
+    level: "Undergraduate",
+    formula: String.raw`A=QR,\quad Q^TQ=I`,
+    points: ["Remove the parallel component.", "Detect dependent input vectors.", "Connect orthonormal coordinates to least squares."],
+  },
 ].map((lesson) => ({
   ...lesson,
   caption: heroIllustrations[lesson.id].caption,

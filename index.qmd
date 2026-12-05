@@ -37,7 +37,7 @@ toc: false
     <div class="feature-aside"><div class="formula" aria-label="A v equals lambda v">Av = λv</div><p>Transform a square and its basis.</p><p>Find a direction that stays on its line.</p><p>Watch real roots become complex.</p><p>Investigate stability in the phase plane.</p></div>
   </section>
   <section aria-labelledby="subjects-title">
-    <div class="section-heading"><h2 id="subjects-title">Explore by subject</h2><p>Eight connected lessons, from the fundamentals onward.</p></div>
+    <div class="section-heading"><h2 id="subjects-title">Explore by subject</h2><p>Nine connected lessons, from the fundamentals onward.</p></div>
     <div class="cards">
       <article class="subject available"><div class="illustration illustration-math" aria-hidden="true">
 ```
@@ -45,7 +45,7 @@ toc: false
 $A\mathbf v=\lambda\mathbf v$
 
 ```{=html}
-      </div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 8 lessons</a></article>
+      </div><h3>Linear algebra</h3><p>Transformations, invariant directions, and the geometry of matrices.</p><a href="lessons/linear-algebra/index.html">Explore 9 lessons</a></article>
       <article class="subject"><div class="illustration illustration-math" aria-hidden="true">
 ```
 

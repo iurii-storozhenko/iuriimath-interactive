@@ -1,0 +1,122 @@
+---
+title: "Gram–Schmidt and Orthonormal Bases"
+subtitle: "Remove a projection, normalize what remains, and discover QR"
+---
+
+```{=html}
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 9 of 9</span></nav>
+```
+
+::: {.lesson-intro}
+Two measuring directions can point partly the same way. How can we replace them with perpendicular unit directions without changing the plane they describe? Subtract the overlap first, then change the lengths.
+:::
+
+**Prerequisites:** [matrix operations](matrix-operations.qmd), [orthogonal projections](projections.qmd), and the column-space viewpoint in [least squares](least-squares.qmd). We use real, dimensionless vectors in the Euclidean plane. A dot product is $a\cdot b=a_xb_x+a_yb_y$ and the length is $\|a\|=\sqrt{a\cdot a}$. Superscript $T$ means transpose.
+
+**Learning objective:** construct an orthonormal basis from two independent vectors, detect when the construction fails, and explain the factorization $A=QR$.
+
+## 1. Subtract the overlap
+
+Let $a\ne0$ be the first direction and $b$ the second vector. Set
+
+$$q_1=\frac{a}{\|a\|},\qquad p=(q_1\cdot b)q_1,\qquad w=b-p.$$
+
+The vector $p$ is the projection of $b$ onto the line through $a$. The remainder $w$ points perpendicular to that line. **Orthonormal** means perpendicular to one another and each of length 1. If $w\ne0$, define $q_2=w/\|w\|$. These operations are the two-vector **Gram–Schmidt process**.
+
+::: {.prediction}
+**Predict first.** If $b$ is twice $a$, can normalizing the remainder produce a second direction?
+
+<details><summary>Reveal explanation</summary><p>No. The projection is all of b, so the remainder is zero. Zero has no direction and cannot be divided by its length. Two dependent input vectors cannot supply a basis of the plane.</p></details>
+:::
+
+```{=html}
+<div id="gram-schmidt-lab"></div>
+```
+
+**Explore:** the first vector stays $a=(1,1)$. Move the coordinates of $b$ from −3 to 3 in steps of 0.25. Notice that the remainder always lies on $y=-x$, perpendicular to the dashed line $y=x$. Choose Parallel, Opposite, and Zero: all lose the second direction. Crossing the parallel line reverses $q_2$; at the crossing it is undefined. Reset restores $b=(2,0)$.
+
+The graph uses equal scales and a fixed range ±4. Blue shows $b$, dashed teal shows $p$ and the joining segment from $p$ to $b$, and green shows $w$ from the origin. Overlapping or zero-length vectors can hide a segment; the text gives every coordinate. For these controls, both $p$ and $w$ have coordinates in [−3,3], so all endpoints fit. The unit vectors are reported in text rather than drawn over the decomposition.
+
+## 2. Why the construction works
+
+Since $q_1\cdot q_1=1$,
+
+$$q_1\cdot w=q_1\cdot b-(q_1\cdot b)(q_1\cdot q_1)=0.$$
+
+Dividing a nonzero vector by its length gives length 1, so $q_1,q_2$ are orthonormal. Moreover,
+
+$$a=\|a\|q_1,\qquad b=(q_1\cdot b)q_1+\|w\|q_2.$$
+
+Thus each original vector is a combination of the new ones. Conversely, the construction expresses each new vector as a combination of the originals. They span the same plane. In two dimensions this succeeds exactly when $a,b$ are linearly independent. If $a=0$, even the first step fails; if $b=0$ or $b$ is any multiple of $a$, the second step fails.
+
+### Collect the coefficients: QR
+
+Put the original vectors in the columns of $A=[a\ b]$ and the new ones in $Q=[q_1\ q_2]$. The reconstruction equations say
+
+$$\boxed{A=QR},\qquad
+R=\begin{bmatrix}r_{11}&r_{12}\\0&r_{22}\end{bmatrix}
+=\begin{bmatrix}\|a\|&q_1\cdot b\\0&\|w\|\end{bmatrix}.$$
+
+Here $R$ is upper triangular: its bottom-left entry is zero because $a$ has no component along $q_2$. For independent inputs, both diagonal entries are positive, while $r_{12}$ can have either sign. Also $Q^TQ=I$. In this square, full-rank case $Q^{-1}=Q^T$.
+
+In a taller matrix with independent columns, the process subtracts projections onto **all previous** unit directions at each step. It produces a thin $Q$ with $Q^TQ=I$; generally $QQ^T\ne I$. For least squares, decompose $y=QQ^Ty+(I-QQ^T)y$. The two parts are perpendicular, so
+
+$$\|y-QR\beta\|^2=\|Q^Ty-R\beta\|^2+\|(I-QQ^T)y\|^2.$$
+
+The second term is fixed. Since full-column-rank $R$ is invertible, solving the triangular system $R\beta=Q^Ty$ makes the first term zero and gives the unique least-squares solution. This connects orthonormal coordinates to the previous lesson without forming $A^TA$.
+
+::: {.common-mistake}
+**Normalize after subtracting.** Dividing $b$ by its length does not remove its overlap with $a$. Never divide a zero remainder by its length. Nearly dependent vectors can magnify rounding errors; practical QR algorithms use Householder reflections or modified Gram–Schmidt with appropriate numerical safeguards. This two-dimensional demo computes the remainder along the perpendicular direction and declines to normalize when $\|w\|\le10^{-12}\|b\|$. That is a numerical guard, not a proof of exact dependence.
+:::
+
+## 3. Worked examples
+
+### A pair with overlap
+
+Take $a=(1,1)$ and $b=(2,0)$.
+
+1. Since $\|a\|=\sqrt2$, $q_1=(1,1)/\sqrt2$ has unit length.
+2. Compute $r_{12}=q_1\cdot b=\sqrt2$. Multiplying by $q_1$ gives $p=(1,1)$, the parallel part.
+3. Subtract to get $w=(1,-1)$. Its dot product with $a$ is $1-1=0$, checking perpendicularity.
+4. Divide by $\|w\|=\sqrt2$ to obtain $q_2=(1,-1)/\sqrt2$.
+5. Therefore $Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ and $R=\begin{bmatrix}\sqrt2&\sqrt2\\0&\sqrt2\end{bmatrix}$. Their product is $\begin{bmatrix}1&2\\1&0\end{bmatrix}=A$, checking reconstruction.
+
+All expressions above are exact; $1/\sqrt2\approx0.707107$ is rounded.
+
+### A negative second direction
+
+Take $a=(3,0)$ and $b=(2,-2)$.
+
+1. The first length is 3, giving $q_1=(1,0)$.
+2. The dot product $q_1\cdot b=2$ measures the parallel component, so $p=(2,0)$.
+3. Subtraction leaves $w=(0,-2)$ with length 2. Normalizing preserves its direction: $q_2=(0,-1)$.
+4. Thus $Q=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ and $R=\begin{bmatrix}3&2\\0&2\end{bmatrix}$. The second product column is $2q_1+2q_2=(2,-2)$, as required. A negative coordinate in $b$ does not require a negative diagonal in $R$.
+
+If we instead chose $b=(-6,0)$, its projection would equal $b$ and $w=0$. There would be no second direction to normalize.
+
+## 4. Practice
+
+Find a remainder, normalize a non-axis direction, then reconstruct QR coefficients. Hints and solutions appear only when requested. Numerical fields accept decimals; use at least six places for repeating or irrational values.
+
+```{=html}
+<div id="gram-schmidt-exercises"></div>
+<noscript>Enable JavaScript for the live decomposition and checked practice. All theory and worked examples remain readable.</noscript>
+<script type="module" src="../../assets/js/lessons/gram-schmidt.js"></script>
+```
+
+## Chapter summary
+
+Gram–Schmidt subtracts overlap before normalizing. Independent vectors yield orthonormal directions spanning the same space; a zero remainder signals dependence. QR records the directions in $Q$ and reconstruction coefficients in an upper triangular $R$.
+
+```{=html}
+<section class="reflection" aria-labelledby="gram-transfer">
+<h3 id="gram-transfer">Transfer: change the order</h3>
+<p>Swap a = (1, 1) and b = (2, 0). Will Gram–Schmidt produce the same Q? Will the spanned plane change?</p>
+<label for="gram-reasoning">Your reasoning (optional)</label>
+<textarea id="gram-reasoning" rows="3" aria-describedby="gram-note"></textarea>
+<p id="gram-note" class="reflection-note">Your text stays on this page and is not saved or automatically graded.</p>
+<details><summary>Compare with a worked explanation</summary><p>The new first unit vector is (1, 0). Subtracting (1, 0) from (1, 1) leaves (0, 1), so Q becomes the identity. The basis changes with order, while both independent pairs still span the entire plane.</p></details>
+</section>
+```
+
+[Previous: Least squares and fitting a line](least-squares.qmd) · [All linear algebra lessons](index.qmd)

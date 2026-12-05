@@ -1,4 +1,9 @@
 const guides = {
+  "gram-schmidt-lab": [
+    "Keep a = (1, 1) fixed. Move b, then compare Perpendicular, Parallel, Opposite, and Zero. Reset restores b = (2, 0).",
+    "Blue is b; dashed teal is the parallel projection p and the segment joining p to b; dashed green is the remainder w from the origin. The remainder stays perpendicular to a.",
+    "Subtract overlap before normalizing. Parallel and zero second vectors leave no second direction; the text reports the unit vectors and QR coefficients.",
+  ],
   "least-squares-lab": [
     "Choose Exact line, then Symmetric data. Move only the middle measurement.",
     "An exact line has zero squared error. Moving the middle reading shifts the intercept but leaves the slope unchanged for these symmetric sample positions.",

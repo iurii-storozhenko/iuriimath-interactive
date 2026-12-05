@@ -4,7 +4,7 @@ subtitle: "Read the rows, columns, and entries before doing the algebra"
 ---
 
 ```{=html}
-<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 1 of 8</span></nav>
+<nav class="lesson-path" aria-label="Lesson position"><a href="index.html">Linear algebra</a><span>Lesson 1 of 9</span></nav>
 ```
 
 

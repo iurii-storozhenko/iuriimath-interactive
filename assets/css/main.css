@@ -636,6 +636,7 @@ body.home #title-block-header {
 
 /* Native controls keep platform keyboard, touch, and option-list behavior. */
 .exercise select,
+.catalog-controls select,
 .matrix-select select {
   appearance: none;
   width: 100%;
@@ -660,6 +661,7 @@ body.home #title-block-header {
   border-color: var(--control-border);
 }
 .exercise select:hover,
+.catalog-controls select:hover,
 .matrix-select select:hover {
   border-color: var(--accent-primary);
 }
@@ -744,12 +746,15 @@ section[id],
    Unsupported browsers retain their standard native select behavior. */
 @supports (appearance: base-select) {
   .exercise select,
+  .catalog-controls select,
   .matrix-select select,
   .exercise select::picker(select),
+  .catalog-controls select::picker(select),
   .matrix-select select::picker(select) {
     appearance: base-select;
   }
   .exercise select,
+  .catalog-controls select,
   .matrix-select select {
     display: flex;
     align-items: center;
@@ -760,6 +765,7 @@ section[id],
     cursor: pointer;
   }
   .exercise select::picker-icon,
+  .catalog-controls select::picker-icon,
   .matrix-select select::picker-icon {
     content: "";
     width: 0.45rem;
@@ -772,10 +778,12 @@ section[id],
     color: var(--text-secondary);
   }
   .exercise select:open,
+  .catalog-controls select:open,
   .matrix-select select:open {
     border-color: var(--accent-primary);
   }
   .exercise select::picker(select),
+  .catalog-controls select::picker(select),
   .matrix-select select::picker(select) {
     position: fixed;
     inset: auto;
@@ -796,6 +804,7 @@ section[id],
     position-try-order: normal;
   }
   .exercise select option,
+  .catalog-controls select option,
   .matrix-select select option {
     display: flex;
     align-items: center;
@@ -808,6 +817,7 @@ section[id],
     line-height: 1.5;
   }
   .exercise select option::checkmark,
+  .catalog-controls select option::checkmark,
   .matrix-select select option::checkmark {
     position: absolute;
     inset-inline-end: 0.8rem;
@@ -817,8 +827,11 @@ section[id],
   .exercise select option:hover,
   .exercise select option:focus-visible,
   .exercise select option:checked,
+  .catalog-controls select option:hover,
   .matrix-select select option:hover,
+  .catalog-controls select option:focus-visible,
   .matrix-select select option:focus-visible,
+  .catalog-controls select option:checked,
   .matrix-select select option:checked {
     background: var(--surface);
     color: var(--accent-primary);

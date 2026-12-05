@@ -134,4 +134,20 @@ Fit inconsistent measurements, minimize squared residuals, and connect line fitt
 [Explore the lesson](least-squares.qmd){.button .primary}
 :::
 
+::: {.catalog-card}
+::: {.eyebrow}
+Linear algebra · Lesson 9
+:::
+
+## Gram–Schmidt and orthonormal bases
+
+Remove projection overlap, construct perpendicular unit directions, and discover QR factorization.
+
+::: {.feature-meta}
+[1 experiment]{.status} [3 exercises]{.status}
+:::
+
+[Explore the lesson](gram-schmidt.qmd){.button .primary}
+:::
+
 [Browse all lessons](../index.qmd)
